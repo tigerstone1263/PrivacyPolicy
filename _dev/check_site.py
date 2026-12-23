@@ -632,7 +632,10 @@ SDK_DISCLOSURE = {
 # Pitch Academy: 소개 페이지 없이 정책 두 쪽만 둔다. 근거가 되는 앱 저장소는 ~/abp/pitch_academy
 PA_PRIVACY = "PitchAcademy/PrivacyPolicy.html"
 PA_TERMS = "PitchAcademy/TermsOfService.html"
-PA_PUBSPEC = Path.home() / "abp" / "pitch_academy" / "pubspec.yaml"
+# 스토어에 나가는 것은 출시 줄기(~/abp/pitch_academy-r103)다. 있으면 그쪽 pubspec 을 근거로 삼는다(main 은 옛 패키지가 남아 있다)
+PA_PUBSPEC = next((p for p in (Path.home() / "abp" / "pitch_academy-r103" / "pubspec.yaml",
+                               Path.home() / "abp" / "pitch_academy" / "pubspec.yaml") if p.exists()),
+                  Path.home() / "abp" / "pitch_academy" / "pubspec.yaml")
 # Pitch Academy 는 시창(마이크)과 블루투스 MIDI 가 있다. 방침이 그 권한을 어떻게 쓰는지 밝혀야 한다
 PA_SDK_DISCLOSURE = {**SDK_DISCLOSURE, "record": "Microphone (sight-singing)", "flutter_midi_command": "Bluetooth MIDI",
                      "home_widget": "home-screen widget"}
@@ -855,13 +858,23 @@ def check_new_app_policy_dates():
         fail(f"{PA_PRIVACY}·{PA_TERMS}: 정책 날짜를 하나로 읽지 못함: " + ", ".join(missing))
         return
     announced = found["방침 공고일(한)"]
-    if found["방침 공고일(영)"] != announced or found["약관 공고일"] != announced:
-        fail(f"Pitch Academy 공고일이 서로 다름: 방침(한) {announced} / 방침(영) {found['방침 공고일(영)']} / 약관 {found['약관 공고일']}")
+    # 방침과 약관은 따로 고친다(2026-12 방침만 개정). 공고일은 문서마다 본다: 방침은 한국어판과 영어판이 같아야 한다
+    if found["방침 공고일(영)"] != announced:
+        fail(f"Pitch Academy 방침 공고일이 한국어판과 영어판에서 다름: {announced} / {found['방침 공고일(영)']}")
     if found["방침 시행일(영)"] != found["방침 시행일(한)"]:
         fail(f"Pitch Academy 방침 시행일이 한국어판과 영어판에서 다름: {found['방침 시행일(한)']} / {found['방침 시행일(영)']}")
-    for k in ("방침 시행일(한)", "약관 시행일"):
-        if found[k] < announced:
-            fail(f"Pitch Academy {k} {found[k]} 이 공고일 {announced} 보다 이름")
+    if found["방침 시행일(한)"] < announced:
+        fail(f"Pitch Academy 방침 시행일 {found['방침 시행일(한)']} 이 공고일 {announced} 보다 이름")
+    if found["약관 시행일"] < found["약관 공고일"]:
+        fail(f"Pitch Academy 약관 시행일 {found['약관 시행일']} 이 공고일 {found['약관 공고일']} 보다 이름")
+    # 개정판(이전 방침 보관본이 있다)은 방침 12절대로 시행 7일 전까지 알린다. 보관본은 방침이 링크해야 한다
+    archives = sorted(d for d in build.POLICY_PAGES if re.fullmatch(r"PitchAcademy/PrivacyPolicy-\d{4}-\d{2}-\d{2}\.html", d))
+    if archives:
+        if found["방침 시행일(한)"] < announced + dt.timedelta(days=7):
+            fail(f"Pitch Academy 방침 시행일 {found['방침 시행일(한)']} 이 공고일 {announced} 의 7일 뒤보다 이름(방침 12절)")
+        for d in archives:
+            if f'href="/{d[:-5]}' not in policy:
+                fail(f"Pitch Academy 방침이 이전 방침 보관본(/{d[:-5]})을 링크하지 않음")
     # 처음 공개하거나 고쳐서 다시 공개하는 날에는 공고일이 그날이어야 한다(Absolute Ear 와 같은 규칙)
     if ("--publish" in sys.argv and announced != dt.date.today()
             and policy_changed_since_published("_dev/policy/PitchAcademy")):
