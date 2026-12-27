@@ -112,6 +112,9 @@ POLICY_PAGES = {
     "AbsoluteEar/TermsOfService.html": DEV / "policy" / "TermsOfService.html",
     "PitchAcademy/PrivacyPolicy.html": DEV / "policy" / "PitchAcademy" / "PrivacyPolicy.html",
     "PitchAcademy/TermsOfService.html": DEV / "policy" / "PitchAcademy" / "TermsOfService.html",
+    # Chord Crush 원본은 손으로 고치지 않는다 — 앱 저장소(~/abp/chord_crush2)의 tool/build_legal_pages.py 가 만든다
+    "ChordCrush/PrivacyPolicy.html": DEV / "policy" / "ChordCrush" / "PrivacyPolicy.html",
+    "ChordCrush/TermsOfService.html": DEV / "policy" / "ChordCrush" / "TermsOfService.html",
 }
 # 원본에 남은 소유자 결정 자리. 게시 전에 모두 채운다(check_site.py --publish 가 막는다)
 POLICY_PLACEHOLDER = "[OWNER DECISION"
@@ -120,6 +123,7 @@ GET_COPY = ("AbsoluteEar/get/index.html", "get/index.html")
 # 404 구제 대상이 되는, 페이지 묶음 밖의 정식 주소
 EXTRA_PATHS = ["/AbsoluteEar/get/", "/get/", "/AbsoluteEar/PrivacyPolicy", "/AbsoluteEar/TermsOfService",
                "/PitchAcademy/PrivacyPolicy", "/PitchAcademy/TermsOfService",
+               "/ChordCrush/PrivacyPolicy", "/ChordCrush/TermsOfService",
                "/AbsoluteEarPolicy.html", "/termsOfService.html", "/privacyPolicy.html", "/PitchRunner.html"]
 
 
