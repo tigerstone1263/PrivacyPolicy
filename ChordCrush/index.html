@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko" data-base="/ChordCrush/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chord Crush — 음을 모아 코드를 만드는 매치 3 퍼즐</title>
+<meta name="description" content="같은 음 블록을 모아 코드를 완성하면 피아노가 울리는 매치 3 퍼즐. 기본 3화음부터 7화음까지 눈과 귀로 익혀요.">
+<link rel="canonical" href="https://tigerstone1263.com/ChordCrush/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chord Crush">
+<meta property="og:title" content="Chord Crush — 음을 모아 코드를 만드는 매치 3 퍼즐">
+<meta property="og:description" content="같은 음 블록을 모아 코드를 완성하면 피아노가 울리는 매치 3 퍼즐. 기본 3화음부터 7화음까지 눈과 귀로 익혀요.">
+<meta property="og:url" content="https://tigerstone1263.com/ChordCrush/">
+<meta property="og:image" content="https://tigerstone1263.com/ChordCrush/assets/img/og-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#2c3048">
+<link rel="icon" type="image/png" href="/ChordCrush/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/ChordCrush/assets/img/apple-touch-icon.png">
+<link rel="alternate" hreflang="ko" href="https://tigerstone1263.com/ChordCrush/">
+<link rel="alternate" hreflang="en" href="https://tigerstone1263.com/ChordCrush/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tigerstone1263.com/ChordCrush/zh/">
+<link rel="alternate" hreflang="x-default" href="https://tigerstone1263.com/ChordCrush/">
+<script id="os-detect">
+// <html> 에 js(스크롤 등장 등 JS 전용 스타일)와 기기 클래스(os-ios / os-android)를 단다 — 스토어 버튼 순서·강조에 쓴다
+(function (h) {
+  h.classList.add('js');
+  var ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) h.classList.add('os-ios');
+  else if (/Android/.test(ua)) h.classList.add('os-android');
+})(document.documentElement);
+</script>
+<script src="/assets/js/lang.js"></script>
+<script src="/assets/js/reveal.js" defer></script>
+<script src="/assets/js/cine.js" defer></script>
+<script src="/assets/js/eartest.js" defer></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+<div class="page-grain" aria-hidden="true"></div>
+<div id="lang-banner" class="lang-banner" hidden>
+  <p data-for="en" lang="en">This page is also available in English. <a class="lang-banner-link" href="/ChordCrush/en/" lang="en" data-lang="en">View in English →</a></p>
+  <p data-for="zh" lang="zh-Hans">本页面也有中文版。<a class="lang-banner-link" href="/ChordCrush/zh/" lang="zh-Hans" data-lang="zh">查看中文版 →</a></p>
+  <button type="button" class="lang-banner-close" aria-label="닫기 / Close">×</button>
+</div>
+
+<header class="top in-down">
+  <nav class="topnav" aria-label="주 메뉴">
+    <div class="wrap topnav-inner">
+      <a class="brand" href="#hero"><img src="/ChordCrush/assets/img/app-icon.png" alt="" width="30" height="30">Chord Crush</a>
+      <div class="topnav-right">
+        <a class="nav-link" href="#features">둘러보기</a>
+        <a class="nav-link" href="#faq">자주 묻는 질문</a>
+        <span class="nav-langs">
+          <a href="/ChordCrush/?lang=ko" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">KO</a>
+          <a href="/ChordCrush/en/" hreflang="en" lang="en" data-lang="en" >EN</a>
+          <a href="/ChordCrush/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" >中文</a>
+        </span>
+        <a class="nav-cta" href="#cta">출시 예정</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+   <div class="hero-stage">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow in-fade" style="--d:120ms">Chord Crush</p>
+        <h1><span class="in-blur h1-line" style="--d:250ms"><span class="nw">음을 모으면</span></span><span class="in-blur h1-line" style="--d:420ms"><span class="nw">코드가 울리는</span> <span class="nw">퍼즐</span></span></h1>
+        <p class="hero-sub in-fade" style="--d:700ms">같은 음 블록 셋을 모아 터뜨리면 코드가 완성되고, 그 코드가 피아노로 울려요. 악보를 읽지 못해도 괜찮아요.</p>
+        <div class="store-btns in-fade" style="--d:880ms"><span class="store-soon">출시 예정</span></div>
+        <p class="store-note in-fade" style="--d:1000ms">곧 Android · iOS에서 만나요</p>
+      </div>
+      <div class="hero-visual in-rise" style="--d:350ms">
+        <img class="phone phone-back" src="/ChordCrush/assets/img/shots/ko/feat-ear-480.webp" srcset="/ChordCrush/assets/img/shots/ko/feat-ear-480.webp 480w, /ChordCrush/assets/img/shots/ko/feat-ear.webp 720w" sizes="(min-width: 1100px) 220px, (min-width: 768px) 190px, 40vw" alt="" width="720" height="1564" fetchpriority="low">
+        <img class="phone phone-front" src="/ChordCrush/assets/img/shots/ko/phone-hero-480.webp" srcset="/ChordCrush/assets/img/shots/ko/phone-hero-480.webp 480w, /ChordCrush/assets/img/shots/ko/phone-hero.webp 720w" sizes="(min-width: 1100px) 270px, (min-width: 768px) 236px, 50vw" alt="Chord Crush 앱 홈 화면" width="720" height="1564" fetchpriority="high">
+        
+      </div>
+    </div>
+    <p class="hero-caption">한 판 깰 때마다,<br>코드가 귀에 익어요</p>
+    <div class="hero-wordmark" aria-hidden="true" data-text="Chord Crush" style="--word-vw:19.3"></div>
+   </div>
+  </section>
+
+  <section id="try" class="try" data-q="문제 {n} / 3" data-correct="정답이에요!" data-wrong="아쉬워요. 정답은 {a}였어요." data-result="3문제 중 {k}문제를 맞혔어요." data-perfect="3문제를 모두 맞혔어요. 완벽해요!" data-keep="처음엔 누구나 헷갈려요. 퍼즐을 풀며 천천히 익혀 봐요." data-play="듣기" data-replay="다시 듣기" data-zero="아직 맞힌 문제가 없어요." >
+    <div class="wrap try-inner">
+      <div class="section-head reveal">
+        <p class="eyebrow">직접 들어 보세요</p>
+        <h2>두 음의 거리를 들어 볼까요?</h2>
+        <p class="lead">코드는 음과 음 사이의 거리로 만들어져요. 두 음을 차례로 듣고 어떤 거리인지 골라 보세요.</p>
+        <p class="try-sound"><svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>소리가 나요. 음량과 무음 모드를 확인해 주세요.</p>
+      </div>
+      <div class="try-card reveal">
+        <div class="try-stage"><div class="try-keys" style="--n:12"><span class="key key--w" data-m="55"></span><span class="key key--w" data-m="57"></span><span class="key key--w" data-m="59"></span><span class="key key--w" data-m="60"></span><span class="key key--w" data-m="62"></span><span class="key key--w" data-m="64"></span><span class="key key--w" data-m="65"></span><span class="key key--w" data-m="67"></span><span class="key key--w" data-m="69"></span><span class="key key--w" data-m="71"></span><span class="key key--w" data-m="72"></span><span class="key key--w" data-m="74"></span><span class="key key--b" data-m="56" style="--x:0.0833"></span><span class="key key--b" data-m="58" style="--x:0.1667"></span><span class="key key--b" data-m="61" style="--x:0.3333"></span><span class="key key--b" data-m="63" style="--x:0.4167"></span><span class="key key--b" data-m="66" style="--x:0.5833"></span><span class="key key--b" data-m="68" style="--x:0.6667"></span><span class="key key--b" data-m="70" style="--x:0.7500"></span><span class="key key--b" data-m="73" style="--x:0.9167"></span></div></div>
+        <div class="try-live">
+          <p class="try-progress"></p>
+          <button type="button" class="try-play"><span class="ico" aria-hidden="true">▶</span> <span class="lbl">듣기</span></button>
+          <div class="try-options">
+            <button type="button" data-iv="maj3" disabled>장3도</button>
+            <button type="button" data-iv="p4" disabled>완전4도</button>
+            <button type="button" data-iv="p5" disabled>완전5도</button>
+          </div>
+          <p class="try-feedback" aria-live="polite"></p>
+          <button type="button" class="try-next" hidden>다음 문제 <span aria-hidden="true">→</span></button>
+          <div class="try-done" hidden>
+            <p class="try-done-text" tabindex="-1" role="status"></p>
+            <p class="try-more">앱에서는 이런 음을 모아 코드를 완성하고 피아노 소리로 들어요.</p>
+            <div class="store-btns"><span class="store-soon">출시 예정</span></div>
+            <button type="button" class="try-retry"><span aria-hidden="true">↻</span> 다시 하기</button>
+          </div>
+        </div>
+        <p class="try-fallback">체험은 JavaScript와 소리 재생을 지원하는 브라우저에서 동작해요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Chord Crush</p>
+        <h2>맞추고, 듣고, <span class="nw">모으는 코드</span></h2>
+      </div>
+      <div class="fcards stack">
+      <div class="stack-slot" style="--i:0">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">01 · 퍼즐</p>
+            <h3>블록을 터뜨려 코드의 음을 채워요</h3>
+            <p class="fcard-desc">코드 블록 옆에서 같은 음을 터뜨리면 그 음이 채워져요. 다 채우면 코드가 울려요</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/ko/feat-ear.webp" alt="음 블록을 맞추는 퍼즐 화면" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:1">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">02 · 소리 맞히기</p>
+            <h3>수수께끼 코드를 듣고 같은 소리를 찾아요</h3>
+            <p class="fcard-desc">한 번에 다섯 문제. 하트를 쓰지 않아 언제든 연습할 수 있어요</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/ko/feat-staff.webp" alt="코드를 듣고 같은 소리를 고르는 화면" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:2">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">03 · 코드 도감</p>
+            <h3>내가 만든 코드가 도감에 모여요</h3>
+            <p class="fcard-desc">96개 코드의 구성음과 건반 위치, 짧은 설명을 보고 소리를 다시 들어요</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/ko/feat-create.webp" alt="코드의 구성음과 건반 위치를 보여 주는 도감 화면" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:3">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">04 · 보스</p>
+            <h3>코드 진행으로 보스를 깨요</h3>
+            <p class="fcard-desc">챕터 끝마다 여러 코드를 순서대로 완성해요. 5개 월드, 375개 스테이지가 이어져요</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/ko/game-map.webp" alt="여러 코드를 순서대로 완성하는 보스 화면" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="audience" class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">누구를 위한 앱</p>
+      <h2>이런 분께 맞아요</h2>
+    </div>
+    <div class="aud reveal">
+      <article><p class="aud-num">01</p><h3>코드를 처음 배우는 사람</h3><p>C 코드가 어떤 음으로 이루어지는지, 판을 깨면서 하나씩 알아 가요.</p></article>
+      <article><p class="aud-num">02</p><h3>기타·피아노를 치는 사람</h3><p>손에 익은 코드의 구성음과 건반 위치를 도감에서 확인하고 다시 들어요.</p></article>
+      <article><p class="aud-num">03</p><h3>퍼즐을 좋아하는 사람</h3><p>얼음, 자물쇠, 메트로놈 같은 장애물을 뚫고 챕터 끝의 보스에 도전해요.</p></article>
+    </div>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="wrap faq">
+      <div class="faq-head section-head reveal">
+        <p class="eyebrow">궁금한 점</p>
+        <h2>자주 묻는 질문</h2>
+        <p class="lead">더 궁금한 점이 있으면 언제든 메일로 물어봐 주세요.</p>
+        <a class="faq-mail" href="mailto:tigerstone1263@gmail.com">메일 보내기 ↗</a>
+      </div>
+      <div class="faq-list reveal">
+        <details><summary>무료로 쓸 수 있나요?</summary><p>네. 무료로 내려받아 즐길 수 있고 광고가 나와요. 하트는 30분마다 하나씩 차고, 광고를 보고 받을 수도 있어요. 구독하면 하트가 무제한이 되고 배너와 전면 광고가 사라져요.</p></details>
+        <details><summary>음악을 전혀 몰라도 시작할 수 있나요?</summary><p>네. 악보는 나오지 않아요. 짧은 튜토리얼로 시작해 C, F, G 같은 기본 3화음부터 차근차근 익혀요.</p></details>
+        <details><summary>어떤 코드가 나오나요?</summary><p>기본 3화음에서 시작해 전위와 7화음까지 이어져요. 음 이름은 C, D, E 또는 도, 레, 미로 바꿀 수 있어요.</p></details>
+        <details><summary>색을 구별하기 어려워도 할 수 있나요?</summary><p>네. 색약 모드를 켜면 음마다 다른 도형이 함께 보여요. 블록에는 음 이름도 적혀 있고, 움직임을 줄이는 설정도 있어요.</p></details>
+        <details><summary>구독은 어떻게 해지하나요?</summary><p>App Store 또는 Google Play의 구독 관리에서 언제든 해지할 수 있어요. 앱의 설정에서도 구독 관리로 이동할 수 있어요.</p></details>
+        <details><summary>문의는 어디로 하나요?</summary><p><a href="mailto:tigerstone1263@gmail.com">tigerstone1263@gmail.com</a>으로 메일을 보내 주세요.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" class="wrap">
+    <div class="cta-card reveal">
+      
+      <h2><span class="nw">음을 모으면</span><br><span class="nw">코드가 울리는</span> <span class="nw">퍼즐</span></h2>
+      <div class="store-btns"><span class="store-soon">출시 예정</span></div>
+      <p class="store-note">곧 Android · iOS에서 만나요</p>
+      
+    </div>
+  </section>
+</main>
+
+<footer id="footer" class="footer">
+  <div class="wrap footer-inner">
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="/ChordCrush/PrivacyPolicy">개인정보처리방침</a>
+      <a href="/ChordCrush/TermsOfService">이용약관</a>
+      <a href="mailto:tigerstone1263@gmail.com">문의하기</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="/ChordCrush/?lang=ko" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a>
+      <a href="/ChordCrush/en/" hreflang="en" lang="en" data-lang="en" >English</a>
+      <a href="/ChordCrush/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" >中文</a>
+    </nav>
+    <p class="trademark">Apple, Apple 로고, App Store는 미국 및 기타 국가에서 등록된 Apple Inc.의 상표입니다. Google Play 및 Google Play 로고는 Google LLC의 상표입니다.</p>
+    <p class="copyright">© TigerStone1263</p>
+  </div>
+</footer>
+
+</body>
+</html>

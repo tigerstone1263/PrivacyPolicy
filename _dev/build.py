@@ -40,6 +40,15 @@ APPS = [
         "released": True, "mascot": False, "qr": True, "theme_color": "#2c3048",
         "wordmark_vw": 19.5,
     },
+    {
+        "name": "ChordCrush", "title": "Chord Crush",
+        "base": "/ChordCrush/", "assets": "/ChordCrush/assets",
+        "template": DEV / "template.html", "strings": DEV / "apps" / "ChordCrush" / "strings",
+        # 스토어에 아직 등록하지 않아 App Store 번호가 없다. 출시하는 날 채운다
+        "app_store_id": None, "play_id": None,
+        "released": False, "mascot": False, "qr": False, "theme_color": "#2c3048",
+        "wordmark_vw": 19.3,  # 글자 폭 515.4px @100px
+    },
 ]
 APP = {a["name"]: a for a in APPS}
 

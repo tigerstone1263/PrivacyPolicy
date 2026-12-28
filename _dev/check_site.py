@@ -49,11 +49,18 @@ FORBIDDEN_BY_APP = {
         "en": ["fox", "Sori", "placement", "league", "microphone", "Pitch Academy", "Infinite Note", "heart"],
         "zh": ["狐狸", "小狸", "小音", "诊断", "联赛", "联盟", "麦克风", "Pitch Academy", "音准学院", "无限音符", "爱心"],
     },
+    # Chord Crush 는 퍼즐이다. 시창·리그·마이크가 없고, 게임 기록은 새 기기로 옮길 수 없다(약관 3조)
+    "ChordCrush": {
+        "ko": ["여우", "진단", "리그", "마이크", "시창", "새 기기에서", "Pitch Academy", "피치 아카데미", "Absolute Ear", "인피니트 노트"],
+        "en": ["fox", "Sori", "placement", "league", "microphone", "sight-singing", "new device", "Pitch Academy", "Absolute Ear", "Infinite Note"],
+        "zh": ["狐狸", "小狸", "小音", "诊断", "联赛", "联盟", "麦克风", "视唱", "新设备", "Pitch Academy", "音准学院", "Absolute Ear", "无限音符"],
+    },
 }
 # FAQ 에 있어야 하는 구독 이름(무료 표현만 남으면 오해)
 # Pitch Academy 는 구독 상품 이름이 따로 없다(화면에는 '구독'만) — '인피니트 노트'를 쓰면 안 된다
 # Absolute Ear 3.0.1 화면에 보이는 구독 이름은 'Premium'('인피니트 노트'는 화면에 없다)
-SUBSCRIPTION = {"AbsoluteEar": r"Premium", "PitchAcademy": r"(구독하면|subscribe for|订阅后)"}
+SUBSCRIPTION = {"AbsoluteEar": r"Premium", "PitchAcademy": r"(구독하면|subscribe for|订阅后)",
+                "ChordCrush": r"(구독하면|you subscribe|订阅后)"}
 
 errors = []
 notes = []  # 실패는 아니지만 알릴 것(통과해도 출력한다)
@@ -144,7 +151,7 @@ def check_page(app, lang, rel):
         if h.startswith("javascript:"):
             fail(f"{tag} JS 링크 사용: {h}")
         for other in APPS:
-            if other is not app and (other["app_store_id"] in h or other["play_id"] in h):
+            if other is not app and any(i and i in h for i in (other["app_store_id"], other["play_id"])):
                 fail(f"{tag} 다른 앱({other['title']})의 스토어 링크: {h}")
     for need in (f"{app['base']}PrivacyPolicy", f"{app['base']}TermsOfService", "mailto:tigerstone1263@gmail.com"):
         if need not in links:

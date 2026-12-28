@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-base="/ChordCrush/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chord Crush — A match-3 puzzle that builds chords</title>
+<meta name="description" content="Match note blocks to complete a chord and hear it on the piano. A match-3 puzzle that takes you from basic triads to seventh chords.">
+<link rel="canonical" href="https://tigerstone1263.com/ChordCrush/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chord Crush">
+<meta property="og:title" content="Chord Crush — A match-3 puzzle that builds chords">
+<meta property="og:description" content="Match note blocks to complete a chord and hear it on the piano. A match-3 puzzle that takes you from basic triads to seventh chords.">
+<meta property="og:url" content="https://tigerstone1263.com/ChordCrush/en/">
+<meta property="og:image" content="https://tigerstone1263.com/ChordCrush/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#2c3048">
+<link rel="icon" type="image/png" href="/ChordCrush/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/ChordCrush/assets/img/apple-touch-icon.png">
+<link rel="alternate" hreflang="ko" href="https://tigerstone1263.com/ChordCrush/">
+<link rel="alternate" hreflang="en" href="https://tigerstone1263.com/ChordCrush/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tigerstone1263.com/ChordCrush/zh/">
+<link rel="alternate" hreflang="x-default" href="https://tigerstone1263.com/ChordCrush/">
+<script id="os-detect">
+// <html> 에 js(스크롤 등장 등 JS 전용 스타일)와 기기 클래스(os-ios / os-android)를 단다 — 스토어 버튼 순서·강조에 쓴다
+(function (h) {
+  h.classList.add('js');
+  var ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) h.classList.add('os-ios');
+  else if (/Android/.test(ua)) h.classList.add('os-android');
+})(document.documentElement);
+</script>
+<script src="/assets/js/lang.js"></script>
+<script src="/assets/js/reveal.js" defer></script>
+<script src="/assets/js/cine.js" defer></script>
+<script src="/assets/js/eartest.js" defer></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+<div class="page-grain" aria-hidden="true"></div>
+
+
+<header class="top in-down">
+  <nav class="topnav" aria-label="Main">
+    <div class="wrap topnav-inner">
+      <a class="brand" href="#hero"><img src="/ChordCrush/assets/img/app-icon.png" alt="" width="30" height="30">Chord Crush</a>
+      <div class="topnav-right">
+        <a class="nav-link" href="#features">Explore</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <span class="nav-langs">
+          <a href="/ChordCrush/?lang=ko" hreflang="ko" lang="ko" data-lang="ko" >KO</a>
+          <a href="/ChordCrush/en/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a>
+          <a href="/ChordCrush/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" >中文</a>
+        </span>
+        <a class="nav-cta" href="#cta">Coming soon</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+   <div class="hero-stage">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow in-fade" style="--d:120ms">Chord Crush</p>
+        <h1><span class="in-blur h1-line" style="--d:250ms"><span class="nw">Match the notes,</span></span><span class="in-blur h1-line" style="--d:420ms"><span class="nw">hear the chord</span></span></h1>
+        <p class="hero-sub in-fade" style="--d:700ms">Match three blocks of the same note to fill in a chord, then hear it ring out on the piano. No sheet music needed.</p>
+        <div class="store-btns in-fade" style="--d:880ms"><span class="store-soon">Coming soon</span></div>
+        <p class="store-note in-fade" style="--d:1000ms">Coming soon to Android & iOS. The app is in Korean at launch.</p>
+      </div>
+      <div class="hero-visual in-rise" style="--d:350ms">
+        <img class="phone phone-back" src="/ChordCrush/assets/img/shots/en/feat-ear-480.webp" srcset="/ChordCrush/assets/img/shots/en/feat-ear-480.webp 480w, /ChordCrush/assets/img/shots/en/feat-ear.webp 720w" sizes="(min-width: 1100px) 220px, (min-width: 768px) 190px, 40vw" alt="" width="720" height="1564" fetchpriority="low">
+        <img class="phone phone-front" src="/ChordCrush/assets/img/shots/en/phone-hero-480.webp" srcset="/ChordCrush/assets/img/shots/en/phone-hero-480.webp 480w, /ChordCrush/assets/img/shots/en/phone-hero.webp 720w" sizes="(min-width: 1100px) 270px, (min-width: 768px) 236px, 50vw" alt="Chord Crush home screen" width="720" height="1564" fetchpriority="high">
+        
+      </div>
+    </div>
+    <p class="hero-caption">One puzzle at a time,<br>chords start to stick</p>
+    <div class="hero-wordmark" aria-hidden="true" data-text="Chord Crush" style="--word-vw:19.3"></div>
+   </div>
+  </section>
+
+  <section id="try" class="try" data-q="Question {n} of 3" data-correct="Correct!" data-wrong="Not quite — it was a {a}." data-result="You got {k} of 3." data-perfect="3 out of 3 — perfect!" data-keep="Everyone mixes these up at first. Take your time and learn as you play." data-play="Play" data-replay="Play again" data-zero="No correct answers yet." >
+    <div class="wrap try-inner">
+      <div class="section-head reveal">
+        <p class="eyebrow">Try it now</p>
+        <h2>Can you hear the distance?</h2>
+        <p class="lead">Chords are built from the distances between notes. Listen to two notes in turn and pick the distance you hear.</p>
+        <p class="try-sound"><svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>This plays sound — check your volume and silent mode.</p>
+      </div>
+      <div class="try-card reveal">
+        <div class="try-stage"><div class="try-keys" style="--n:12"><span class="key key--w" data-m="55"></span><span class="key key--w" data-m="57"></span><span class="key key--w" data-m="59"></span><span class="key key--w" data-m="60"></span><span class="key key--w" data-m="62"></span><span class="key key--w" data-m="64"></span><span class="key key--w" data-m="65"></span><span class="key key--w" data-m="67"></span><span class="key key--w" data-m="69"></span><span class="key key--w" data-m="71"></span><span class="key key--w" data-m="72"></span><span class="key key--w" data-m="74"></span><span class="key key--b" data-m="56" style="--x:0.0833"></span><span class="key key--b" data-m="58" style="--x:0.1667"></span><span class="key key--b" data-m="61" style="--x:0.3333"></span><span class="key key--b" data-m="63" style="--x:0.4167"></span><span class="key key--b" data-m="66" style="--x:0.5833"></span><span class="key key--b" data-m="68" style="--x:0.6667"></span><span class="key key--b" data-m="70" style="--x:0.7500"></span><span class="key key--b" data-m="73" style="--x:0.9167"></span></div></div>
+        <div class="try-live">
+          <p class="try-progress"></p>
+          <button type="button" class="try-play"><span class="ico" aria-hidden="true">▶</span> <span class="lbl">Play</span></button>
+          <div class="try-options">
+            <button type="button" data-iv="maj3" disabled>Major 3rd</button>
+            <button type="button" data-iv="p4" disabled>Perfect 4th</button>
+            <button type="button" data-iv="p5" disabled>Perfect 5th</button>
+          </div>
+          <p class="try-feedback" aria-live="polite"></p>
+          <button type="button" class="try-next" hidden>Next <span aria-hidden="true">→</span></button>
+          <div class="try-done" hidden>
+            <p class="try-done-text" tabindex="-1" role="status"></p>
+            <p class="try-more">In the app, you collect notes like these to complete chords and hear them on the piano.</p>
+            <div class="store-btns"><span class="store-soon">Coming soon</span></div>
+            <button type="button" class="try-retry"><span aria-hidden="true">↻</span> Try again</button>
+          </div>
+        </div>
+        <p class="try-fallback">The demo needs a browser with JavaScript and audio playback.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Chord Crush</p>
+        <h2>Match, listen and collect, <span class="nw">chord by chord</span></h2>
+      </div>
+      <div class="fcards stack">
+      <div class="stack-slot" style="--i:0">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">01 · Puzzle</p>
+            <h3>Pop blocks to fill in a chord</h3>
+            <p class="fcard-desc">Pop matching notes next to a chord block to fill it in. Complete it and the chord plays</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/en/feat-ear.webp" alt="Puzzle board with note blocks" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:1">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">02 · Listening quiz</p>
+            <h3>Hear a mystery chord and find its match</h3>
+            <p class="fcard-desc">Five questions a round. It doesn't use hearts, so practice any time</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/en/feat-staff.webp" alt="Listening quiz screen with chord choices" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:2">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">03 · Chord book</p>
+            <h3>Every chord you make goes in your book</h3>
+            <p class="fcard-desc">See the notes, key positions and a short description of 96 chords, and hear each one again</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/en/feat-create.webp" alt="Chord book entry with notes and piano keys" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:3">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">04 · Bosses</p>
+            <h3>Beat bosses with chord progressions</h3>
+            <p class="fcard-desc">Complete several chords in order at the end of each chapter, across 5 worlds and 375 stages</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/en/game-map.webp" alt="Boss stage with chords to complete in order" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="audience" class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Audience</p>
+      <h2>Who it's for</h2>
+    </div>
+    <div class="aud reveal">
+      <article><p class="aud-num">01</p><h3>Anyone new to chords</h3><p>Find out which notes make up a C chord, one puzzle at a time.</p></article>
+      <article><p class="aud-num">02</p><h3>Guitar & piano players</h3><p>Look up the notes and key positions of chords you already play, and hear them again.</p></article>
+      <article><p class="aud-num">03</p><h3>Puzzle fans</h3><p>Break through ice, locks and metronomes, then take on the boss at the end of each chapter.</p></article>
+    </div>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="wrap faq">
+      <div class="faq-head section-head reveal">
+        <p class="eyebrow">Questions</p>
+        <h2>FAQ</h2>
+        <p class="lead">Still curious? Drop us an email anytime.</p>
+        <a class="faq-mail" href="mailto:tigerstone1263@gmail.com">Email us ↗</a>
+      </div>
+      <div class="faq-list reveal">
+        <details><summary>Is it free?</summary><p>Yes. It's free to download and play, with ads. Hearts refill one every 30 minutes, or you can watch an ad to get one. When you subscribe, you get unlimited hearts and no banner or full-screen ads.</p></details>
+        <details><summary>Can I start with no music background?</summary><p>Yes. There is no sheet music. A short tutorial gets you started, then you build up from basic triads such as C, F and G.</p></details>
+        <details><summary>Which chords are in the game?</summary><p>It starts with basic triads and goes on to inversions and seventh chords. You can show note names as C, D, E or as do, re, mi (in Korean).</p></details>
+        <details><summary>Can I play if I have trouble telling colors apart?</summary><p>Yes. Color-blind mode adds a different shape for each note. Blocks also show the note name, and there is a setting to reduce motion.</p></details>
+        <details><summary>How do I cancel my subscription?</summary><p>Cancel any time from subscription management in the App Store or Google Play. You can also get there from Settings in the app.</p></details>
+        <details><summary>How do I contact you?</summary><p>Email us at <a href="mailto:tigerstone1263@gmail.com">tigerstone1263@gmail.com</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" class="wrap">
+    <div class="cta-card reveal">
+      
+      <h2><span class="nw">Match the notes,</span><br><span class="nw">hear the chord</span></h2>
+      <div class="store-btns"><span class="store-soon">Coming soon</span></div>
+      <p class="store-note">Coming soon to Android & iOS. The app is in Korean at launch.</p>
+      
+    </div>
+  </section>
+</main>
+
+<footer id="footer" class="footer">
+  <div class="wrap footer-inner">
+    <nav class="footer-links" aria-label="Site information">
+      <a href="/ChordCrush/PrivacyPolicy">Privacy Policy</a>
+      <a href="/ChordCrush/TermsOfService">Terms of Service</a>
+      <a href="mailto:tigerstone1263@gmail.com">Contact</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="/ChordCrush/?lang=ko" hreflang="ko" lang="ko" data-lang="ko" >한국어</a>
+      <a href="/ChordCrush/en/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a>
+      <a href="/ChordCrush/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" >中文</a>
+    </nav>
+    <p class="trademark">Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <p class="copyright">© TigerStone1263</p>
+  </div>
+</footer>
+
+</body>
+</html>

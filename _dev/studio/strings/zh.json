@@ -6,7 +6,7 @@
   "footer_contact": "联系我们",
   "footer_nav_label": "网站信息",
   "title": "TigerStone1263 — 培养音乐耳朵的应用",
-  "description": "TigerStone1263 开发音感训练应用音准学院与 Absolute Ear。",
+  "description": "TigerStone1263 开发音感训练应用音准学院与 Absolute Ear，以及和弦益智游戏 Chord Crush。",
   "tagline": "我们制作培养音乐耳朵的应用",
   "scroll_hint": "向下滚动",
   "scene1_t": "听一听，答一答",
@@ -26,5 +26,8 @@
   "ae_line": "从音程到和弦进行，用琴键作答的听音训练",
   "ae_desc": "六大领域按绝对音感与相对音感分别训练，每个关卡还有乐理练习。在音乐模式中跟着歌曲弹奏，用竞争模式检验实力。",
   "ae_more": "了解 Absolute Ear",
+  "cc_line": "收集相同的音，组成和弦的三消游戏",
+  "cc_desc": "集齐三个音符方块并消除，就能完成和弦，听到钢琴奏响。从基本三和弦到七和弦，共 5 个世界、375 个关卡。",
+  "cc_more": "了解 Chord Crush",
   "soon_label": "即将上线"
 }

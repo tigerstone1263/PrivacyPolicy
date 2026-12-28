@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-base="/ChordCrush/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chord Crush — 收集音符、组成和弦的三消益智游戏</title>
+<meta name="description" content="消除相同的音符方块，完成和弦，就能听到钢琴奏响。从基本三和弦到七和弦，用眼睛和耳朵慢慢熟悉。">
+<link rel="canonical" href="https://tigerstone1263.com/ChordCrush/zh/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chord Crush">
+<meta property="og:title" content="Chord Crush — 收集音符、组成和弦的三消益智游戏">
+<meta property="og:description" content="消除相同的音符方块，完成和弦，就能听到钢琴奏响。从基本三和弦到七和弦，用眼睛和耳朵慢慢熟悉。">
+<meta property="og:url" content="https://tigerstone1263.com/ChordCrush/zh/">
+<meta property="og:image" content="https://tigerstone1263.com/ChordCrush/assets/img/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#2c3048">
+<link rel="icon" type="image/png" href="/ChordCrush/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/ChordCrush/assets/img/apple-touch-icon.png">
+<link rel="alternate" hreflang="ko" href="https://tigerstone1263.com/ChordCrush/">
+<link rel="alternate" hreflang="en" href="https://tigerstone1263.com/ChordCrush/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tigerstone1263.com/ChordCrush/zh/">
+<link rel="alternate" hreflang="x-default" href="https://tigerstone1263.com/ChordCrush/">
+<script id="os-detect">
+// <html> 에 js(스크롤 등장 등 JS 전용 스타일)와 기기 클래스(os-ios / os-android)를 단다 — 스토어 버튼 순서·강조에 쓴다
+(function (h) {
+  h.classList.add('js');
+  var ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) h.classList.add('os-ios');
+  else if (/Android/.test(ua)) h.classList.add('os-android');
+})(document.documentElement);
+</script>
+<script src="/assets/js/lang.js"></script>
+<script src="/assets/js/reveal.js" defer></script>
+<script src="/assets/js/cine.js" defer></script>
+<script src="/assets/js/eartest.js" defer></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+<div class="page-grain" aria-hidden="true"></div>
+
+
+<header class="top in-down">
+  <nav class="topnav" aria-label="主菜单">
+    <div class="wrap topnav-inner">
+      <a class="brand" href="#hero"><img src="/ChordCrush/assets/img/app-icon.png" alt="" width="30" height="30">Chord Crush</a>
+      <div class="topnav-right">
+        <a class="nav-link" href="#features">浏览功能</a>
+        <a class="nav-link" href="#faq">常见问题</a>
+        <span class="nav-langs">
+          <a href="/ChordCrush/?lang=ko" hreflang="ko" lang="ko" data-lang="ko" >KO</a>
+          <a href="/ChordCrush/en/" hreflang="en" lang="en" data-lang="en" >EN</a>
+          <a href="/ChordCrush/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">中文</a>
+        </span>
+        <a class="nav-cta" href="#cta">即将上线</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+   <div class="hero-stage">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow in-fade" style="--d:120ms">Chord Crush</p>
+        <h1><span class="in-blur h1-line" style="--d:250ms"><span class="nw">集齐音符，</span></span><span class="in-blur h1-line" style="--d:420ms"><span class="nw">奏响和弦的</span><span class="nw">三消游戏</span></span></h1>
+        <p class="hero-sub in-fade" style="--d:700ms">集齐三个相同的音符方块并消除，就能完成和弦，听到钢琴奏响。不会看乐谱也没关系。</p>
+        <div class="store-btns in-fade" style="--d:880ms"><span class="store-soon">即将上线</span></div>
+        <p class="store-note in-fade" style="--d:1000ms">即将登陆 Android 与 iOS。首发版本仅提供韩语。</p>
+      </div>
+      <div class="hero-visual in-rise" style="--d:350ms">
+        <img class="phone phone-back" src="/ChordCrush/assets/img/shots/zh/feat-ear-480.webp" srcset="/ChordCrush/assets/img/shots/zh/feat-ear-480.webp 480w, /ChordCrush/assets/img/shots/zh/feat-ear.webp 720w" sizes="(min-width: 1100px) 220px, (min-width: 768px) 190px, 40vw" alt="" width="720" height="1564" fetchpriority="low">
+        <img class="phone phone-front" src="/ChordCrush/assets/img/shots/zh/phone-hero-480.webp" srcset="/ChordCrush/assets/img/shots/zh/phone-hero-480.webp 480w, /ChordCrush/assets/img/shots/zh/phone-hero.webp 720w" sizes="(min-width: 1100px) 270px, (min-width: 768px) 236px, 50vw" alt="Chord Crush 应用主页" width="720" height="1564" fetchpriority="high">
+        
+      </div>
+    </div>
+    <p class="hero-caption">每过一关，<br>和弦就更熟悉</p>
+    <div class="hero-wordmark" aria-hidden="true" data-text="Chord Crush" style="--word-vw:19.3"></div>
+   </div>
+  </section>
+
+  <section id="try" class="try" data-q="第 {n} 题 / 共 3 题" data-correct="答对了！" data-wrong="差一点，正确答案是{a}。" data-result="3 道题答对了 {k} 道。" data-perfect="3 道题全部答对，满分！" data-keep="刚开始谁都会混淆，边玩边慢慢熟悉就好。" data-play="播放" data-replay="再听一次" data-zero="这次还没有答对。" >
+    <div class="wrap try-inner">
+      <div class="section-head reveal">
+        <p class="eyebrow">现在就试试</p>
+        <h2>来听听两个音的距离？</h2>
+        <p class="lead">和弦由音与音之间的距离构成。依次听两个音，选出它们的距离。</p>
+        <p class="try-sound"><svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>会播放声音，请检查音量和静音模式。</p>
+      </div>
+      <div class="try-card reveal">
+        <div class="try-stage"><div class="try-keys" style="--n:12"><span class="key key--w" data-m="55"></span><span class="key key--w" data-m="57"></span><span class="key key--w" data-m="59"></span><span class="key key--w" data-m="60"></span><span class="key key--w" data-m="62"></span><span class="key key--w" data-m="64"></span><span class="key key--w" data-m="65"></span><span class="key key--w" data-m="67"></span><span class="key key--w" data-m="69"></span><span class="key key--w" data-m="71"></span><span class="key key--w" data-m="72"></span><span class="key key--w" data-m="74"></span><span class="key key--b" data-m="56" style="--x:0.0833"></span><span class="key key--b" data-m="58" style="--x:0.1667"></span><span class="key key--b" data-m="61" style="--x:0.3333"></span><span class="key key--b" data-m="63" style="--x:0.4167"></span><span class="key key--b" data-m="66" style="--x:0.5833"></span><span class="key key--b" data-m="68" style="--x:0.6667"></span><span class="key key--b" data-m="70" style="--x:0.7500"></span><span class="key key--b" data-m="73" style="--x:0.9167"></span></div></div>
+        <div class="try-live">
+          <p class="try-progress"></p>
+          <button type="button" class="try-play"><span class="ico" aria-hidden="true">▶</span> <span class="lbl">播放</span></button>
+          <div class="try-options">
+            <button type="button" data-iv="maj3" disabled>大三度</button>
+            <button type="button" data-iv="p4" disabled>纯四度</button>
+            <button type="button" data-iv="p5" disabled>纯五度</button>
+          </div>
+          <p class="try-feedback" aria-live="polite"></p>
+          <button type="button" class="try-next" hidden>下一题 <span aria-hidden="true">→</span></button>
+          <div class="try-done" hidden>
+            <p class="try-done-text" tabindex="-1" role="status"></p>
+            <p class="try-more">在应用里，收集这样的音来完成和弦，并用钢琴声聆听。</p>
+            <div class="store-btns"><span class="store-soon">即将上线</span></div>
+            <button type="button" class="try-retry"><span aria-hidden="true">↻</span> 再试一次</button>
+          </div>
+        </div>
+        <p class="try-fallback">体验需要支持 JavaScript 和声音播放的浏览器。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Chord Crush</p>
+        <h2>消除、聆听、<span class="nw">收集和弦</span></h2>
+      </div>
+      <div class="fcards stack">
+      <div class="stack-slot" style="--i:0">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">01 · 益智关卡</p>
+            <h3>消除方块，填满和弦的音</h3>
+            <p class="fcard-desc">在和弦方块旁边消除相同的音，就能填入该音。全部填满后和弦就会奏响</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/zh/feat-ear.webp" alt="消除音符方块的关卡画面" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:1">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">02 · 听音猜和弦</p>
+            <h3>听神秘和弦，找出相同的声音</h3>
+            <p class="fcard-desc">每轮五道题，不消耗爱心，随时都能练习</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/zh/feat-staff.webp" alt="听和弦后选择相同声音的画面" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:2">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">03 · 和弦图鉴</p>
+            <h3>完成的和弦会收进图鉴</h3>
+            <p class="fcard-desc">查看 96 个和弦的组成音、琴键位置和简短说明，并再次聆听</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/zh/feat-create.webp" alt="显示和弦组成音与琴键位置的图鉴画面" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:3">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">04 · 首领</p>
+            <h3>用和弦进行击败首领</h3>
+            <p class="fcard-desc">每章最后按顺序完成多个和弦。共有 5 个世界、375 个关卡</p>
+          </div>
+          <div class="fcard-shot"><img src="/ChordCrush/assets/img/shots/zh/game-map.webp" alt="按顺序完成多个和弦的首领关卡画面" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="audience" class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">适合人群</p>
+      <h2>适合这样的你</h2>
+    </div>
+    <div class="aud reveal">
+      <article><p class="aud-num">01</p><h3>刚开始学和弦的人</h3><p>C 和弦由哪些音组成？一边闯关，一边逐个了解。</p></article>
+      <article><p class="aud-num">02</p><h3>弹吉他或钢琴的人</h3><p>在和弦图鉴中查看常用和弦的组成音与琴键位置，并再次聆听。</p></article>
+      <article><p class="aud-num">03</p><h3>喜欢益智游戏的人</h3><p>突破冰块、锁和节拍器等障碍，挑战每章最后的首领。</p></article>
+    </div>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="wrap faq">
+      <div class="faq-head section-head reveal">
+        <p class="eyebrow">有疑问？</p>
+        <h2>常见问题</h2>
+        <p class="lead">还有其他问题，欢迎随时发邮件给我们。</p>
+        <a class="faq-mail" href="mailto:tigerstone1263@gmail.com">发送邮件 ↗</a>
+      </div>
+      <div class="faq-list reveal">
+        <details><summary>可以免费使用吗？</summary><p>可以。免费下载即可游玩，游戏内有广告。爱心每 30 分钟恢复一个，也可以看广告领取。订阅后爱心无限，并且不再显示横幅和全屏广告。</p></details>
+        <details><summary>完全不懂音乐也能开始吗？</summary><p>可以。游戏中不会出现乐谱。先完成简短的教程，再从 C、F、G 等基本三和弦开始逐步熟悉。</p></details>
+        <details><summary>游戏中有哪些和弦？</summary><p>从基本三和弦开始，逐步学习转位和七和弦。音名可以显示为 C、D、E，也可以切换为韩语唱名。</p></details>
+        <details><summary>不容易分辨颜色也能玩吗？</summary><p>可以。开启色弱模式后，每个音会同时显示不同的图形。方块上也写有音名，还可以在设置中减少动态效果。</p></details>
+        <details><summary>如何取消订阅？</summary><p>可随时在 App Store 或 Google Play 的订阅管理中取消，也可以从应用的设置前往订阅管理。</p></details>
+        <details><summary>如何联系你们？</summary><p>请发送邮件至 <a href="mailto:tigerstone1263@gmail.com">tigerstone1263@gmail.com</a>。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" class="wrap">
+    <div class="cta-card reveal">
+      
+      <h2><span class="nw">集齐音符，</span><br><span class="nw">奏响和弦的</span><span class="nw">三消游戏</span></h2>
+      <div class="store-btns"><span class="store-soon">即将上线</span></div>
+      <p class="store-note">即将登陆 Android 与 iOS。首发版本仅提供韩语。</p>
+      
+    </div>
+  </section>
+</main>
+
+<footer id="footer" class="footer">
+  <div class="wrap footer-inner">
+    <nav class="footer-links" aria-label="网站信息">
+      <a href="/ChordCrush/PrivacyPolicy">隐私政策</a>
+      <a href="/ChordCrush/TermsOfService">服务条款</a>
+      <a href="mailto:tigerstone1263@gmail.com">联系我们</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="/ChordCrush/?lang=ko" hreflang="ko" lang="ko" data-lang="ko" >한국어</a>
+      <a href="/ChordCrush/en/" hreflang="en" lang="en" data-lang="en" >English</a>
+      <a href="/ChordCrush/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">中文</a>
+    </nav>
+    <p class="trademark">Apple、Apple 标志和 App Store 是 Apple Inc. 在美国及其他国家和地区注册的商标。Google Play 和 Google Play 徽标是 Google LLC 的商标。</p>
+    <p class="copyright">© TigerStone1263</p>
+  </div>
+</footer>
+
+</body>
+</html>

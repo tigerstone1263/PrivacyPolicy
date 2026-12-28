@@ -6,7 +6,7 @@
   "footer_contact": "문의하기",
   "footer_nav_label": "사이트 정보",
   "title": "TigerStone1263 — 음악을 듣는 귀를 키우는 앱",
-  "description": "TigerStone1263은 음감 훈련 앱 피치 아카데미와 Absolute Ear를 만듭니다.",
+  "description": "TigerStone1263은 음감 훈련 앱 피치 아카데미와 Absolute Ear, 코드 퍼즐 게임 Chord Crush를 만듭니다.",
   "tagline": "음악을 듣는 귀를 키우는 앱을 만듭니다",
   "scroll_hint": "스크롤",
   "scene1_t": "듣고, 맞히고",
@@ -26,5 +26,8 @@
   "ae_line": "음정부터 화음 진행까지, 건반으로 답하는 청음 훈련",
   "ae_desc": "여섯 영역을 절대음감·상대음감으로 따로 훈련하고, 스테이지마다 이론도 함께 익혀요. 음악 모드에서 좋아하는 곡을 따라 치고, 경쟁 모드로 실력을 겨뤄요.",
   "ae_more": "Absolute Ear 자세히 보기",
+  "cc_line": "같은 음을 모아 코드를 완성하는 매치 3 퍼즐",
+  "cc_desc": "음 블록 셋을 모아 터뜨리면 코드가 완성되고 피아노로 울려요. 기본 3화음부터 7화음까지, 5개 월드 375개 스테이지로 익혀요.",
+  "cc_more": "Chord Crush 자세히 보기",
   "soon_label": "출시 예정"
 }

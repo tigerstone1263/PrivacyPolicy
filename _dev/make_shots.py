@@ -5,6 +5,7 @@
 사용: python3 _dev/make_shots.py <앱 폴더 이름> <SCREENS_DIR>
   Pitch Academy: python3 _dev/make_shots.py PitchAcademy ~/abp/pitch_academy/output/store/screens
      (루트 스튜디오 페이지의 스크롤 무대도 이 화면을 쓴다)
+  Chord Crush:   앱 저장소의 tool/store/shoot.sh 로 찍은 화면을 세 언어 폴더에 넣고 python3 _dev/make_shots.py ChordCrush <폴더>
   Absolute Ear:  python3 _dev/make_shots.py AbsoluteEar <Absolute Ear 3.0.1 캡처 폴더>
 """
 import sys
@@ -20,6 +21,9 @@ SCREENS = {
     # Absolute Ear 3.0.1: 이론 연습(오선), 반복 듣기 앨범, 스테이지의 스텝 목록
     "AbsoluteEar": {"phone-hero": "home", "feat-ear": "question", "feat-staff": "theory_practice",
                     "feat-create": "repeat_listening", "game-map": "stage"},
+    # Chord Crush: 퍼즐, 소리 맞히기, 코드 도감, 보스. 앱이 한국어뿐이라 세 언어 폴더에 같은 캡처를 둔다
+    "ChordCrush": {"phone-hero": "home", "feat-ear": "game", "feat-staff": "listening",
+                   "feat-create": "chord", "game-map": "boss"},
 }
 SMALL = {"phone-hero", "feat-ear"}  # 첫 화면의 두 폰은 srcset 으로 480 판도 쓴다
 
