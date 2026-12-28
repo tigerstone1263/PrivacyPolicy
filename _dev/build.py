@@ -129,7 +129,10 @@ POLICY_PAGES = {
     "Naran/TermsOfService.html": DEV / "policy" / "Naran" / "TermsOfService.html",
 }
 # 빌드하지 않고 그대로 내보내는 쪽. 나란의 초대 링크를 앱 없이 열면 보인다(미리보기 그림은 _dev/naran/og.html 을 찍은 것)
-STATIC_PAGES = ["Naran/invite.html"]
+# Naran/index.html 은 앱 소개. 한 파일에 한국어와 영어가 있고, 방과 앱 화면 그림은 나란 앱을 가상 데이터로 그린 것이다
+STATIC_PAGES = ["Naran/index.html", "Naran/invite.html"]
+# 그 가운데 검색에 나와야 하는 주소. 언어별 주소가 따로 없다
+SINGLE_URL_PAGES = ["/Naran/"]
 # 원본에 남은 소유자 결정 자리. 게시 전에 모두 채운다(check_site.py --publish 가 막는다)
 POLICY_PLACEHOLDER = "[OWNER DECISION"
 # 옛 QR 주소(/get/)는 앱 폴더 것과 같은 내용으로 둔다 — 한 번 더 이동시키지 않으려고.
@@ -138,7 +141,7 @@ GET_COPY = ("AbsoluteEar/get/index.html", "get/index.html")
 EXTRA_PATHS = ["/AbsoluteEar/get/", "/get/", "/AbsoluteEar/PrivacyPolicy", "/AbsoluteEar/TermsOfService",
                "/PitchAcademy/PrivacyPolicy", "/PitchAcademy/TermsOfService",
                "/ChordCrush/PrivacyPolicy", "/ChordCrush/TermsOfService",
-               "/Naran/PrivacyPolicy", "/Naran/TermsOfService", "/Naran/invite",
+               "/Naran/", "/Naran/PrivacyPolicy", "/Naran/TermsOfService", "/Naran/invite",
                "/AbsoluteEarPolicy.html", "/termsOfService.html", "/privacyPolicy.html", "/PitchRunner.html"]
 
 
@@ -249,6 +252,7 @@ def sitemap(groups):
         links = "\n".join(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in alts)
         for l in LANGS:
             urls.append(f"  <url>\n    <loc>{SITE + lang_path(g['base'], l)}</loc>\n{links}\n  </url>")
+    urls += [f"  <url>\n    <loc>{SITE + p}</loc>\n  </url>" for p in SINGLE_URL_PAGES]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(urls) + "\n</urlset>\n")

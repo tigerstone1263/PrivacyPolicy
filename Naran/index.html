@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#EFE9DF">
+<title>나란 - 둘이 키우는 수달 한 쌍</title>
+<meta name="description" content="하루 한 질문에 답하고 노래를 주고받으며 수달 한 쌍을 함께 키우는 커플 앱">
+<link rel="canonical" href="https://tigerstone1263.com/Naran/">
+<link rel="icon" type="image/png" href="/Naran/assets/icon.png">
+<link rel="apple-touch-icon" href="/Naran/assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나란">
+<meta property="og:url" content="https://tigerstone1263.com/Naran/">
+<meta property="og:title" content="나란 - 둘이 키우는 수달 한 쌍">
+<meta property="og:description" content="하루 한 질문에 답하고 노래를 주고받으며 수달 한 쌍을 함께 키우는 커플 앱">
+<meta property="og:image" content="https://tigerstone1263.com/Naran/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<script>
+// 말은 주소의 ?lang= 을 먼저 따르고, 없으면 휴대폰 언어를 따른다
+(function (root) {
+  var picked = new URLSearchParams(location.search).get('lang');
+  root.lang = picked === 'ko' || picked === 'en' ? picked : /^ko/i.test(navigator.language || 'ko') ? 'ko' : 'en';
+  if (root.lang === 'en') document.title = 'NARAN - Raise Otters Together';
+  root.className = 'js';
+})(document.documentElement);
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<style>
+  :root { --sand: #EFE9DF; --soil: #CDB88F; --shallow: #C9E3E7; --mid: #78B4C3; --deep: #2A6C7F; --night: #17384A;
+          --ink: #17384A; --soft: #445E69; --foam: #F7FBFB; --onDeep: #D6EBEF; --onNight: #AFC6D1; --line: #41110B; }
+  * { box-sizing: border-box; margin: 0; }
+  html[lang="ko"] [lang="en"]:not(.other), html[lang="en"] [lang="ko"]:not(.other),
+  html[lang="ko"] .other[lang="ko"], html[lang="en"] .other[lang="en"] { display: none !important; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { background: var(--sand); color: var(--ink); /* 사파리는 이 색으로 상태 줄을 칠한다 */
+         font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+         font-size: 1.0625rem; font-weight: 500; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
+         overflow-x: hidden; } /* overflow-x: clip을 모르는 iOS 15에서도 물결이 옆으로 밀리지 않게 */
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -.015em; }
+  p, dd { text-wrap: pretty; }
+  h1 { font-size: clamp(2.125rem, 1.4rem + 3.6vw, 3.75rem); font-weight: 800; line-height: 1.2; }
+  h2 { font-size: clamp(1.625rem, 1.4rem + 1vw, 2.125rem); font-weight: 800; line-height: 1.3; }
+  h3, dt { font-size: 1.1875rem; font-weight: 700; line-height: 1.4; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--night); outline-offset: 3px; border-radius: 8px; }
+  .deep :focus-visible, .night :focus-visible { outline-color: var(--foam); }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 968px; margin: 0 auto; padding: 18px 24px 0; }
+  .top b { display: flex; align-items: center; gap: 10px; font-size: 1.1875rem; font-weight: 800; }
+  .top img { display: block; border-radius: 9px; }
+  .top nav { display: flex; gap: 20px; font-size: .9375rem; font-weight: 600; }
+  .top nav a { padding: 10px 0; text-decoration: none; }
+  .hero { padding: 30px 24px 0; text-align: center; }
+  .hero p { max-width: 34em; margin: 14px auto 0; color: var(--soft); text-wrap: balance; }
+
+  /* 방 그림은 앱 홈의 실제 화면이다. --u는 앱의 1dp를 이 화면에서 몇 px로 그리는지다. 그림과 이름표를 같은 자로 놓아야 폭이 달라져도 어긋나지 않는다 */
+  .den { --u: max(min(1.12px, calc(100vw / 596)), calc(100vw / 2400)); position: relative; height: calc(var(--u) * 615 + 26px);
+         overflow: hidden; background: linear-gradient(var(--sand) calc(var(--u) * 58), var(--soil) 0); }
+  .den img { position: absolute; left: 50%; top: 0; width: auto; max-width: none; height: calc(var(--u) * 615.6); transform: translateX(-50%); }
+  .tag { position: absolute; left: calc(50% + var(--u) * var(--x)); top: calc(var(--u) * var(--y)); transform: translate(-50%, -50%);
+         font: inherit; font-size: clamp(.8125rem, .7rem + .55vw, 1rem); font-weight: 600; line-height: 1.3; white-space: nowrap;
+         color: var(--ink); background: var(--foam); border: 2px solid var(--line); border-radius: 99px; padding: 3px 10px; cursor: pointer; }
+  html[lang="en"] .tag { top: calc(var(--u) * var(--en, var(--y))); } /* 영어 질문은 두 줄이라 쪽지가 길다 */
+  @supports (width: 1cqw) { /* 작은 휴대폰에서 양끝 이름표가 화면 밖으로 잘리지 않게 안으로 민다 */
+    .den { container-type: inline-size; }
+    .tag { left: 0; transform: translate(clamp(6px, calc(50cqw + var(--u) * var(--x) - 50%), calc(100cqw - 100% - 6px)), -50%); }
+  }
+  .tag::after { content: ""; position: absolute; inset: -10px 0; } /* 이름표는 작아도 누르는 자리는 44px가 넘게 */
+  .tag[aria-pressed="true"] { background: var(--night); color: var(--foam); }
+  .tag:active { opacity: .6; }
+  .tag:focus-visible { border-radius: 99px; }
+
+  .band { position: relative; padding: 52px 24px 60px; background: var(--c); overflow-x: clip; }
+  .in { position: relative; max-width: 920px; margin: 0 auto; }
+  /* 띠의 윗변. 앱의 물결과 같은 곡선이고, 앞 띠에 놓인 앱 화면을 덮는다 */
+  .wave { position: absolute; left: 0; bottom: 100%; z-index: 3; width: max(1600px, 100%); height: 14px; margin-bottom: -1px; color: var(--c); }
+  .foam { margin-bottom: -7px; }
+  .shallow { --c: var(--shallow); } .mid { --c: var(--mid); }
+  .deep { --c: var(--deep); color: var(--foam); } .deep p { color: var(--onDeep); }
+  .night { --c: var(--night); color: var(--foam); } .night p, .night dd { color: var(--onNight); }
+
+  /* 설명은 모두 한자리에 겹쳐 두고 고른 것만 보인다. 그래서 설명 길이가 달라도 아래가 움직이지 않는다 */
+  .say { display: grid; gap: 28px; scroll-margin: 28px; }
+  .say p { margin-top: 8px; max-width: 34em; }
+  .js .say { gap: 0; }
+  .js .say > div { grid-area: 1 / 1; visibility: hidden; }
+  .js .say > .on { visibility: visible; }
+
+  .two { display: grid; gap: 40px; }
+  .list, dl { display: grid; gap: 22px; margin-top: 26px; }
+  .list p, dd { margin: 3px 0 0; max-width: 40em; }
+  .night h2 + p, dd + dd { margin-top: 10px; }
+  .peek { width: min(272px, 100%); height: 420px; margin: 0 auto -60px; overflow: hidden; }
+  .peek img { display: block; width: 100%; height: auto; border: 6px solid var(--night); border-bottom: 0; border-radius: 34px 34px 0 0; }
+
+  .mail { display: inline-block; margin-top: 10px; padding: 6px 0; font-size: 1.25rem; font-weight: 700; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 36px; font-size: .9375rem; }
+  .links a { padding: 10px 0; color: var(--onNight); }
+
+  @media (min-width: 760px) {
+    .tag { padding: 5px 13px; }
+    .band { padding: 76px 32px 84px; }
+    .shallow { padding: 52px 32px 64px; text-align: center; }
+    .say p { margin-inline: auto; text-wrap: balance; }
+    .two { grid-template-columns: 1fr 300px; gap: 72px; align-items: center; }
+    .two.flip { grid-template-columns: 300px 1fr; }
+    .two.flip .peek { order: -1; }
+    .peek { width: 300px; height: 520px; margin-bottom: -84px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wave" viewBox="0 0 1600 14" preserveAspectRatio="none"><path fill="currentColor" d="M0 9.3L8 10.2L16 10.8L24 11.3L32 11.5L40 11.6L48 11.4L56 11.1L64 10.7L72 10.2L80 9.7L88 9.2L96 8.8L104 8.4L112 8.2L120 8.0L128 7.9L136 7.9L144 7.9L152 7.8L160 7.8L168 7.7L176 7.4L184 7.0L192 6.5L200 5.9L208 5.1L216 4.3L224 3.4L232 2.6L240 1.8L248 1.1L256 0.5L264 0.2L272 0.0L280 0.1L288 0.4L296 1.0L304 1.7L312 2.5L320 3.5L328 4.5L336 5.4L344 6.3L352 7.1L360 7.8L368 8.3L376 8.6L384 8.8L392 8.9L400 8.9L408 8.8L416 8.7L424 8.7L432 8.7L440 8.7L448 8.9L456 9.1L464 9.4L472 9.8L480 10.1L488 10.5L496 10.7L504 10.9L512 10.8L520 10.7L528 10.3L536 9.7L544 9.0L552 8.1L560 7.0L568 6.0L576 4.9L584 3.8L592 2.8L600 2.0L608 1.4L616 0.9L624 0.7L632 0.7L640 0.9L648 1.3L656 1.7L664 2.3L672 2.9L680 3.5L688 4.0L696 4.5L704 4.8L712 5.1L720 5.2L728 5.3L736 5.4L744 5.4L752 5.5L760 5.6L768 5.8L776 6.1L784 6.6L792 7.1L800 7.8L808 8.6L816 9.4L824 10.2L832 10.9L840 11.6L848 12.1L856 12.4L864 12.5L872 12.4L880 12.0L888 11.4L896 10.7L904 9.8L912 8.8L920 7.8L928 6.8L936 5.8L944 5.0L952 4.3L960 3.8L968 3.4L976 3.2L984 3.1L992 3.1L1000 3.3L1008 3.4L1016 3.5L1024 3.6L1032 3.7L1040 3.6L1048 3.5L1056 3.3L1064 3.0L1072 2.8L1080 2.5L1088 2.3L1096 2.2L1104 2.3L1112 2.4L1120 2.8L1128 3.4L1136 4.1L1144 5.0L1152 6.0L1160 7.1L1168 8.1L1176 9.2L1184 10.1L1192 10.9L1200 11.6L1208 12.0L1216 12.2L1224 12.1L1232 11.9L1240 11.5L1248 11.0L1256 10.3L1264 9.7L1272 9.0L1280 8.4L1288 7.8L1296 7.4L1304 7.0L1312 6.8L1320 6.7L1328 6.6L1336 6.5L1344 6.5L1352 6.4L1360 6.2L1368 5.9L1376 5.5L1384 5.0L1392 4.5L1400 3.8L1408 3.0L1416 2.3L1424 1.6L1432 1.1L1440 0.6L1448 0.3L1456 0.3L1464 0.5L1472 0.8L1480 1.4L1488 2.2L1496 3.1L1504 4.2L1512 5.2L1520 6.3L1528 7.3L1536 8.1L1544 8.8L1552 9.4L1560 9.8L1568 10.0L1576 10.0L1584 10.0L1592 9.8L1600 9.6V14H0Z"/></symbol>
+  <symbol id="foam" viewBox="0 0 1600 14" preserveAspectRatio="none"><path fill="none" stroke="#F7FBFB" stroke-width="2.4" d="M0 9.3L8 10.2L16 10.8L24 11.3L32 11.5L40 11.6L48 11.4L56 11.1L64 10.7L72 10.2L80 9.7L88 9.2L96 8.8L104 8.4L112 8.2L120 8.0L128 7.9L136 7.9L144 7.9L152 7.8L160 7.8L168 7.7L176 7.4L184 7.0L192 6.5L200 5.9L208 5.1L216 4.3L224 3.4L232 2.6L240 1.8L248 1.1L256 0.5L264 0.2L272 0.0L280 0.1L288 0.4L296 1.0L304 1.7L312 2.5L320 3.5L328 4.5L336 5.4L344 6.3L352 7.1L360 7.8L368 8.3L376 8.6L384 8.8L392 8.9L400 8.9L408 8.8L416 8.7L424 8.7L432 8.7L440 8.7L448 8.9L456 9.1L464 9.4L472 9.8L480 10.1L488 10.5L496 10.7L504 10.9L512 10.8L520 10.7L528 10.3L536 9.7L544 9.0L552 8.1L560 7.0L568 6.0L576 4.9L584 3.8L592 2.8L600 2.0L608 1.4L616 0.9L624 0.7L632 0.7L640 0.9L648 1.3L656 1.7L664 2.3L672 2.9L680 3.5L688 4.0L696 4.5L704 4.8L712 5.1L720 5.2L728 5.3L736 5.4L744 5.4L752 5.5L760 5.6L768 5.8L776 6.1L784 6.6L792 7.1L800 7.8L808 8.6L816 9.4L824 10.2L832 10.9L840 11.6L848 12.1L856 12.4L864 12.5L872 12.4L880 12.0L888 11.4L896 10.7L904 9.8L912 8.8L920 7.8L928 6.8L936 5.8L944 5.0L952 4.3L960 3.8L968 3.4L976 3.2L984 3.1L992 3.1L1000 3.3L1008 3.4L1016 3.5L1024 3.6L1032 3.7L1040 3.6L1048 3.5L1056 3.3L1064 3.0L1072 2.8L1080 2.5L1088 2.3L1096 2.2L1104 2.3L1112 2.4L1120 2.8L1128 3.4L1136 4.1L1144 5.0L1152 6.0L1160 7.1L1168 8.1L1176 9.2L1184 10.1L1192 10.9L1200 11.6L1208 12.0L1216 12.2L1224 12.1L1232 11.9L1240 11.5L1248 11.0L1256 10.3L1264 9.7L1272 9.0L1280 8.4L1288 7.8L1296 7.4L1304 7.0L1312 6.8L1320 6.7L1328 6.6L1336 6.5L1344 6.5L1352 6.4L1360 6.2L1368 5.9L1376 5.5L1384 5.0L1392 4.5L1400 3.8L1408 3.0L1416 2.3L1424 1.6L1432 1.1L1440 0.6L1448 0.3L1456 0.3L1464 0.5L1472 0.8L1480 1.4L1488 2.2L1496 3.1L1504 4.2L1512 5.2L1520 6.3L1528 7.3L1536 8.1L1544 8.8L1552 9.4L1560 9.8L1568 10.0L1576 10.0L1584 10.0L1592 9.8L1600 9.6"/></symbol>
+</svg>
+<header class="top">
+  <b><img src="/Naran/assets/icon.png" alt="" width="34" height="34"><span lang="ko">나란</span><span lang="en">NARAN</span></b>
+  <nav><a href="#help"><span lang="ko">문의</span><span lang="en">Help</span></a><a class="other" href="?lang=en" lang="en">English</a><a class="other" href="?lang=ko" lang="ko">한국어</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <h1><span lang="ko">둘이 키우는<br>수달 한 쌍</span><span lang="en">Raise otters<br>together</span></h1>
+    <!-- 스토어에 나오면 둘째 문장을 빼고 스토어 버튼을 둔다 -->
+    <p><span lang="ko">나란은 하루 한 질문에 답하고 노래를 주고받으며 수달 한 쌍을 함께 키우는 커플 앱이에요. iPhone과 Android 앱을 준비하고 있어요.</span><span lang="en">NARAN is a couples app where the two of you raise a pair of otters by answering a question a day and swapping songs. The iPhone and Android apps are on the way.</span></p>
+  </div>
+  <div class="den">
+    <picture lang="ko"><source media="(max-width: 760px)" srcset="/Naran/assets/room-phone-ko.webp"><img src="/Naran/assets/room-wide-ko.webp" loading="lazy" alt="굴 속 방에서 손을 잡고 선 수달 두 마리"></picture>
+    <picture lang="en"><source media="(max-width: 760px)" srcset="/Naran/assets/room-phone-en.webp"><img src="/Naran/assets/room-wide-en.webp" loading="lazy" alt="Two otters holding hands in their burrow"></picture>
+    <button type="button" class="tag" style="--x:-19;--y:262;--en:279"><span lang="ko">오늘의 질문</span><span lang="en">Question</span></button>
+    <button type="button" class="tag" style="--x:187;--y:272"><span lang="ko">굿나잇</span><span lang="en">Good night</span></button>
+    <button type="button" class="tag" style="--x:-214;--y:325"><span lang="ko">일정</span><span lang="en">Calendar</span></button>
+    <button type="button" class="tag" style="--x:-209;--y:428"><span lang="ko">사진과 그림</span><span lang="en">Photos</span></button>
+    <button type="button" class="tag" style="--x:182;--y:398"><span lang="ko">사전과 편지</span><span lang="en">Letters</span></button>
+    <button type="button" class="tag" style="--x:0;--y:592"><span lang="ko">우리 수달</span><span lang="en">Otters</span></button>
+    <button type="button" class="tag" style="--x:200;--y:596"><span lang="ko">오늘의 한 곡</span><span lang="en">Song</span></button>
+  </div>
+  <section class="band shallow">
+    <svg class="wave" aria-hidden="true"><use href="#wave"/></svg>
+    <svg class="wave foam" aria-hidden="true"><use href="#foam"/></svg>
+    <div class="in say" aria-live="polite">
+    <div><h2><span lang="ko">오늘의 질문</span><span lang="en">Today's question</span></h2><p><span lang="ko">내 답을 고르고, 상대가 무엇을 골랐을지도 맞혀 봐요. 둘 다 답해야 서로의 답이 열려요.</span><span lang="en">Pick your answer and guess your partner's. The answers open once you've both replied.</span></p></div>
+    <div><h2><span lang="ko">굿나잇</span><span lang="en">Good night</span></h2><p><span lang="ko">밤에 둘 다 누르면 연속 기록이 쌓여요.</span><span lang="en">Press it on the same night to build a streak.</span></p></div>
+    <div><h2><span lang="ko">일정</span><span lang="en">Calendar</span></h2><p><span lang="ko">다음 데이트와 각자의 일정을 한 달력에서 봐요. 생일과 100일, 1주년 같은 기념일은 저절로 나와요.</span><span lang="en">See your next date and each other's plans in one place. Birthdays, every 100 days and anniversaries are added for you.</span></p></div>
+    <div><h2><span lang="ko">사진과 그림</span><span lang="en">Photos and drawings</span></h2><p><span lang="ko">버킷리스트를 이룬 날의 사진과 서로 그려 준 그림을 벽에 걸어요.</span><span lang="en">Hang up photos from your bucket list and the drawings you've made for each other.</span></p></div>
+    <div><h2><span lang="ko">사전과 편지</span><span lang="en">Dictionary and letters</span></h2><p><span lang="ko">둘만 아는 말을 사전에 적고, 정한 날에 열리는 편지를 써요.</span><span lang="en">Keep a dictionary of words only the two of you know, and write letters that open on a day you choose.</span></p></div>
+    <div><h2><span lang="ko">우리 수달</span><span lang="en">Your two otters</span></h2><p><span lang="ko">각자 한 마리씩 이름을 지어 주고 소품을 걸쳐 줘요. 질문에 답하고 노래를 주고받으면 레벨이 올라요.</span><span lang="en">You each look after one otter: name it and dress it up. They level up as you answer questions and swap songs.</span></p></div>
+    <div><h2><span lang="ko">오늘의 한 곡</span><span lang="en">Today's song</span></h2><p><span lang="ko">유튜브에서 고른 노래를 한마디와 함께 보내요. 떨어져 있어도 같은 노래를 같은 순간에 들어요.</span><span lang="en">Send a song from YouTube with a short note. Even when you're apart, you can hear the same song at the same moment.</span></p></div>
+    </div>
+  </section>
+  <section class="band mid">
+    <svg class="wave" aria-hidden="true" style="left:-420px;width:max(2020px,calc(100% + 420px))"><use href="#wave"/></svg>
+    <div class="in two">
+      <div><h2><span lang="ko">함께 정해요</span><span lang="en">Decide together</span></h2><div class="list">
+      <div><h3><span lang="ko">뭐 먹지?</span><span lang="en">What to eat?</span></h3><p><span lang="ko">각자 메뉴를 넘겨 보고, 둘 다 좋아한 메뉴가 나오면 바로 알려 줘요.</span><span lang="en">Swipe through menus. You'll know as soon as you both like one.</span></p></div>
+      <div><h3><span lang="ko">위시리스트와 플레이리스트</span><span lang="en">Wishlist and playlist</span></h3><p><span lang="ko">하고 싶은 것과 좋아하는 노래를 각자 고르면, 둘 다 고른 것이 한곳에 모여요.</span><span lang="en">You each pick what you want to do and the songs you like. The ones you both pick are kept together.</span></p></div>
+      <div><h3><span lang="ko">데이트 룰렛</span><span lang="en">Date roulette</span></h3><p><span lang="ko">거리와 예산을 고르면 데이트 코스를 뽑아 줘요.</span><span lang="en">Choose a distance and a budget to get a date plan.</span></p></div>
+      </div></div>
+      <div class="peek"><img lang="ko" src="/Naran/assets/match-ko.webp" width="780" height="1688" loading="lazy" alt="상대도 고르는 중인 뭐 먹지 화면"><img lang="en" src="/Naran/assets/match-en.webp" width="780" height="1688" loading="lazy" alt="The What to eat? screen while your partner is picking too"></div>
+    </div>
+  </section>
+  <section class="band deep">
+    <svg class="wave" aria-hidden="true" style="left:-650px;width:max(2250px,calc(100% + 650px))"><use href="#wave"/></svg>
+    <div class="in two flip">
+      <div><h2><span lang="ko">함께한 날이 모여요</span><span lang="en">Keep your days</span></h2><div class="list">
+      <div><h3><span lang="ko">데이트 지도</span><span lang="en">Date map</span></h3><p><span lang="ko">다녀온 곳을 추가하면 우리나라 지도와 지구본에 색칠돼요.</span><span lang="en">Add the places you've been and they're colored in on a map of Korea and a globe.</span></p></div>
+      <div><h3><span lang="ko">버킷리스트</span><span lang="en">Bucket list</span></h3><p><span lang="ko">함께 이룬 날의 사진으로 빈칸을 채워요.</span><span lang="en">Fill each space with a photo from the day you did it.</span></p></div>
+      <div><h3><span lang="ko">과거의 오늘</span><span lang="en">On this day</span></h3><p><span lang="ko">100일 전, 1년 전 오늘에 함께한 기록을 다시 봐요.</span><span lang="en">Look back on what you did together 100 days ago and a year ago.</span></p></div>
+      </div></div>
+      <div class="peek"><img lang="ko" src="/Naran/assets/map-ko.webp" width="780" height="1688" loading="lazy" alt="다녀온 곳이 색칠된 데이트 지도 화면"><img lang="en" src="/Naran/assets/map-en.webp" width="780" height="1688" loading="lazy" alt="The date map with the places you have been colored in"></div>
+    </div>
+  </section>
+</main>
+<footer class="band night" id="help">
+  <svg class="wave" aria-hidden="true" style="left:-900px;width:max(2500px,calc(100% + 900px))"><use href="#wave"/></svg>
+  <div class="in">
+    <h2><span lang="ko">도움이 필요하다면</span><span lang="en">Need help?</span></h2>
+    <p><span lang="ko">쓰다가 막히는 것이 있으면 메일을 보내 주세요.</span><span lang="en">Email us if something is not working.</span></p>
+    <a class="mail" href="mailto:tigerstone1263@gmail.com">tigerstone1263@gmail.com</a>
+    <dl>
+      <div><dt><span lang="ko">상대와 어떻게 연결하나요?</span><span lang="en">How do we connect?</span></dt>
+        <dd><span lang="ko">한 사람이 가입한 뒤 앱에서 초대 링크를 보내 주세요. 상대가 앱을 설치하고 링크를 열어 수락하면 연결돼요. 링크 대신 초대 코드를 넣어도 돼요.</span><span lang="en">One of you signs up and sends an invite link from the app. The other installs the app, opens the link and accepts. You can also enter the invite code instead.</span></dd></div>
+      <div><dt><span lang="ko">가입하려면 무엇이 필요한가요?</span><span lang="en">What do we need to sign up?</span></dt>
+        <dd><span lang="ko">카카오, Apple, Google 계정 중 하나로 가입하고, 만 14세 이상부터 쓸 수 있어요. 노래는 유튜브로 재생해서 인터넷 연결이 필요해요.</span><span lang="en">A Kakao, Apple or Google account. You must be 14 or older. Songs play through YouTube, so you need an internet connection.</span></dd></div>
+      <!-- Google Play의 계정 삭제 주소로 /Naran/#delete-account 를 적는다. id를 바꾸지 않는다 -->
+      <div id="delete-account"><dt><span lang="ko">계정과 기록은 어떻게 지우나요?</span><span lang="en">How do I delete my account and records?</span></dt>
+        <dd><span lang="ko">앱의 나 &gt; 계정 삭제에서 바로 지울 수 있어요. 아직 상대와 연결하지 않았다면 오른쪽 위 계정 메뉴에 있어요. 둘 중 한 사람이 지우면 함께 쌓은 기록도 모두 지워지고, 되돌릴 수 없어요.</span><span lang="en">In the app, go to Me &gt; Delete account. If you are not connected to a partner yet, it is in the account menu at the top right. When either of you deletes an account, everything you made together is erased and cannot be brought back.</span></dd>
+        <dd><span lang="ko">앱만 지우면 기록은 서버에 남아요. 앱 없이 지우려면 로그인 방법(카카오, Apple, Google), 닉네임, 생일, 상대의 닉네임을 적어 메일을 보내 주세요. 본인인지 확인한 뒤 10일 안에 지워요.</span><span lang="en">Removing the app alone leaves your records on the server. To delete them without the app, email us how you sign in (Kakao, Apple or Google), your nickname, your birthday and your partner's nickname. We delete them within 10 days after checking that it is you.</span></dd></div>
+    </dl>
+    <div class="links">
+      <a href="/Naran/TermsOfService" lang="ko">이용약관</a><a href="/Naran/PrivacyPolicy" lang="ko">개인정보 처리방침</a>
+      <a href="/Naran/TermsOfService#en" lang="en">Terms of Service</a><a href="/Naran/PrivacyPolicy#en" lang="en">Privacy Policy</a>
+      <a href="/">TigerStone1263</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var tags = document.querySelectorAll('.tag'), box = document.querySelector('.say');
+  function pick(n) {
+    tags.forEach(function (tag, i) {
+      tag.setAttribute('aria-pressed', i === n);
+      box.children[i].classList.toggle('on', i === n);
+    });
+  }
+  tags.forEach(function (tag, i) {
+    tag.addEventListener('click', function () {
+      pick(i);
+      // 방의 위쪽을 누르면 설명이 화면 아래에 있을 수 있다. 가려진 만큼만 올린다
+      box.scrollIntoView({ block: 'nearest' });
+    });
+  });
+  pick(0);
+})();
+</script>
+</body>
+</html>

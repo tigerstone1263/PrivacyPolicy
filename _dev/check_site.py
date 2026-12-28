@@ -463,12 +463,16 @@ def check_sitemap():
         return
     xml = f.read_text(encoding="utf-8")
     want = [SITE + build.lang_path(g["base"], l) for g in build.GROUPS for l in build.LANGS]
+    single = [SITE + p for p in build.SINGLE_URL_PAGES]
+    want += single
     if sorted(re.findall(r"<loc>([^<]+)</loc>", xml)) != sorted(want):
         fail(f"sitemap 주소 불일치: {re.findall(r'<loc>([^<]+)</loc>', xml)}")
     for url in want:
         if f"<loc>{url}</loc>" not in xml:
             fail(f"sitemap 에 {url} 없음")
     for block in re.findall(r"<url>(.*?)</url>", xml, re.S):
+        if any(f"<loc>{url}</loc>" in block for url in single):  # 한 주소에 두 언어가 있어 언어별 주소가 없다
+            continue
         alts = dict(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', block))
         if set(alts) != {"ko", "en", "zh-Hans", "x-default"}:
             fail(f"sitemap hreflang 불완전: {sorted(alts)}")
@@ -922,6 +926,26 @@ def check_internal_refs():
             fail(f"404 구제 목록의 주소가 열리지 않음: {k}")
 
 
+def check_naran_intro():
+    """나란 소개 쪽은 한 파일에 두 언어가 있다. 한쪽만 고치거나 스토어에 적은 주소가 깨지는 것을 막는다."""
+    html = (ROOT / "Naran" / "index.html").read_text(encoding="utf-8")
+    body = html.split("<body>", 1)[1]
+    pairs = re.findall(r'<span lang="ko">(.*?)</span>(<span lang="en">(.*?)</span>)?', body, re.S)
+    for ko, en, text in pairs:
+        if not en or not text.strip():
+            fail(f"[Naran] 영어가 없는 문구: {ko[:30]}")
+        elif re.search(r"[가-힣]", text):
+            fail(f"[Naran] 영어 자리에 한국어가 있음: {text[:30]}")
+    if len(re.findall(r'<span lang="en">', body)) != len(pairs):
+        fail("[Naran] 한국어가 없는 영어 문구가 있음")
+    if body.count('class="tag"') != len(re.findall(r"<div><h2>", body.split('class="in say"', 1)[1].split("</section>", 1)[0])):
+        fail("[Naran] 방의 이름표와 설명의 수가 다름")
+    if 'id="delete-account"' not in body:
+        fail("[Naran] Google Play에 적는 #delete-account 자리가 없음")
+    if "mailto:tigerstone1263@gmail.com" not in body:
+        fail("[Naran] 문의 메일이 없음")
+
+
 def check_zh_spacing():
     d = {f"{g['name']}.{k}": v for g in build.GROUPS
          for k, v in json.loads((g["strings"] / "zh.json").read_text(encoding="utf-8")).items()}
@@ -1065,7 +1089,8 @@ def check_layout():
         targets = [(f"{app['name']}/{lang}", build.lang_path(app["base"], lang)) for app in APPS for lang in build.LANGS] + \
                   [(f"root/{lang}", build.lang_path("/", lang)) for lang in STUDIO_PAGES] + \
                   [(f"policy/{Path(dst).with_suffix('').as_posix()}", "/" + dst) for dst in build.POLICY_PAGES] + \
-                  [(f"static/{Path(rel).with_suffix('').as_posix()}", "/" + rel) for rel in build.STATIC_PAGES]
+                  [(f"static/{Path(rel).with_suffix('').as_posix()}", "/" + rel) for rel in build.STATIC_PAGES] + \
+                  [("static/Naran/index en", "/Naran/index.html?lang=en")]
         for lang, path in targets:
             for w, scale in LAYOUTS:
                 url = f"http://127.0.0.1:{port}/_dev/layout_check.html?w={w}&p={path}&scale={scale}"
@@ -1133,6 +1158,7 @@ def main():
     check_policy_placeholders()
     check_policy_dates()
     check_internal_refs()
+    check_naran_intro()
     check_build_requires_all_langs()
     check_build_requires_policy_sources()
     check_lang_js()
