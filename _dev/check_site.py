@@ -895,7 +895,7 @@ def resolve(url_path):
 def check_internal_refs():
     """만든 페이지 안의 모든 내부 주소(href·src·srcset·data-frame-*)가 실제 파일로 열려야 한다. 404 구제 목록도 같다."""
     files = list(STUDIO_PAGES.values()) + all_app_pages() + ["get/index.html", "AbsoluteEar/get/index.html", "404.html"] \
-        + list(build.POLICY_PAGES)
+        + list(build.POLICY_PAGES) + build.STATIC_PAGES
     for rel in files:
         html = (ROOT / rel).read_text(encoding="utf-8")
         refs = re.findall(r'(?:href|src|data-frame-[a-z]+)="(/[^"/][^"]*|/)"', html)
@@ -1057,7 +1057,8 @@ def check_layout():
         import time; time.sleep(0.8)
         targets = [(f"{app['name']}/{lang}", build.lang_path(app["base"], lang)) for app in APPS for lang in build.LANGS] + \
                   [(f"root/{lang}", build.lang_path("/", lang)) for lang in STUDIO_PAGES] + \
-                  [(f"policy/{Path(dst).with_suffix('').as_posix()}", "/" + dst) for dst in build.POLICY_PAGES]
+                  [(f"policy/{Path(dst).with_suffix('').as_posix()}", "/" + dst) for dst in build.POLICY_PAGES] + \
+                  [(f"static/{Path(rel).with_suffix('').as_posix()}", "/" + rel) for rel in build.STATIC_PAGES]
         for lang, path in targets:
             for w, scale in LAYOUTS:
                 url = f"http://127.0.0.1:{port}/_dev/layout_check.html?w={w}&p={path}&scale={scale}"

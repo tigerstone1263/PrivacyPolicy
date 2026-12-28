@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["YWQ36GUKB7.com.tigerstone1263.naran"],
+        "components": [{ "/": "/Naran/invite", "comment": "나란 초대 링크" }]
+      }
+    ]
+  }
+}

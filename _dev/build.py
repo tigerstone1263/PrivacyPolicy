@@ -115,7 +115,12 @@ POLICY_PAGES = {
     # Chord Crush 원본은 손으로 고치지 않는다 — 앱 저장소(~/abp/chord_crush2)의 tool/build_legal_pages.py 가 만든다
     "ChordCrush/PrivacyPolicy.html": DEV / "policy" / "ChordCrush" / "PrivacyPolicy.html",
     "ChordCrush/TermsOfService.html": DEV / "policy" / "ChordCrush" / "TermsOfService.html",
+    # 나란 원본도 앱 저장소(~/abp/naran)의 tool/build_legal_pages.py 가 만든다
+    "Naran/PrivacyPolicy.html": DEV / "policy" / "Naran" / "PrivacyPolicy.html",
+    "Naran/TermsOfService.html": DEV / "policy" / "Naran" / "TermsOfService.html",
 }
+# 빌드하지 않고 그대로 내보내는 쪽. 나란의 초대 링크를 앱 없이 열면 보인다(미리보기 그림은 _dev/naran/og.html 을 찍은 것)
+STATIC_PAGES = ["Naran/invite.html"]
 # 원본에 남은 소유자 결정 자리. 게시 전에 모두 채운다(check_site.py --publish 가 막는다)
 POLICY_PLACEHOLDER = "[OWNER DECISION"
 # 옛 QR 주소(/get/)는 앱 폴더 것과 같은 내용으로 둔다 — 한 번 더 이동시키지 않으려고.
@@ -124,6 +129,7 @@ GET_COPY = ("AbsoluteEar/get/index.html", "get/index.html")
 EXTRA_PATHS = ["/AbsoluteEar/get/", "/get/", "/AbsoluteEar/PrivacyPolicy", "/AbsoluteEar/TermsOfService",
                "/PitchAcademy/PrivacyPolicy", "/PitchAcademy/TermsOfService",
                "/ChordCrush/PrivacyPolicy", "/ChordCrush/TermsOfService",
+               "/Naran/PrivacyPolicy", "/Naran/TermsOfService", "/Naran/invite",
                "/AbsoluteEarPolicy.html", "/termsOfService.html", "/privacyPolicy.html", "/PitchRunner.html"]
 
 
