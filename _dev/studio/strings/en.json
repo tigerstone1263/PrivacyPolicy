@@ -6,7 +6,7 @@
   "footer_contact": "Contact",
   "footer_nav_label": "Site information",
   "title": "TigerStone1263 — Apps that train your musical ear",
-  "description": "TigerStone1263 makes the ear-training apps Pitch Academy and Absolute Ear.",
+  "description": "TigerStone1263 makes the ear-training apps Pitch Academy and Absolute Ear, and Dailick for practicing licks.",
   "tagline": "We make apps that train your musical ear",
   "scroll_hint": "Scroll",
   "scene1_t": "Listen and answer",
@@ -26,5 +26,9 @@
   "ae_line": "Intervals to chord progressions, ear training on the keys",
   "ae_desc": "Train six areas for absolute and relative pitch separately, with theory practice in every stage. Play along with songs in Music mode and test your ear in Competition.",
   "ae_more": "More about Absolute Ear",
+  "dl_line": "Save licks, learn them in 12 keys, review daily",
+  "dl_desc": "Write a lick down in solfège, learn it in all 12 keys over a backing track, and review it just before you would forget. The app is in Korean.",
+  "dl_more": "More about Dailick (Korean)",
+  "dl_hreflang": " hreflang=\"ko\"",
   "soon_label": "Coming soon"
 }

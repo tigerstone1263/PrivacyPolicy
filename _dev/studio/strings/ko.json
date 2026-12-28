@@ -6,7 +6,7 @@
   "footer_contact": "문의하기",
   "footer_nav_label": "사이트 정보",
   "title": "TigerStone1263 — 음악을 듣는 귀를 키우는 앱",
-  "description": "TigerStone1263은 음감 훈련 앱 피치 아카데미와 Absolute Ear를 만듭니다.",
+  "description": "TigerStone1263은 음감 훈련 앱 피치 아카데미와 Absolute Ear, 릭 연습 앱 Dailick을 만듭니다.",
   "tagline": "음악을 듣는 귀를 키우는 앱을 만듭니다",
   "scroll_hint": "스크롤",
   "scene1_t": "듣고, 맞히고",
@@ -26,5 +26,9 @@
   "ae_line": "음정부터 화음 진행까지, 건반으로 답하는 청음 훈련",
   "ae_desc": "여섯 영역을 절대음감·상대음감으로 따로 훈련하고, 스테이지마다 이론도 함께 익혀요. 음악 모드에서 좋아하는 곡을 따라 치고, 경쟁 모드로 실력을 겨뤄요.",
   "ae_more": "Absolute Ear 자세히 보기",
+  "dl_line": "릭을 담고, 12키로 익히고, 매일 복습",
+  "dl_desc": "계이름 한 줄로 릭을 담고, 반주에 맞춰 12개 키로 익혀요. 잊을 때쯤 다시 꺼내 기억으로 복습해요.",
+  "dl_more": "Dailick 자세히 보기",
+  "dl_hreflang": "",
   "soon_label": "출시 예정"
 }

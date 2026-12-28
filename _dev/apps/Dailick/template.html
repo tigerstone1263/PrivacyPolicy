@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="{{html_lang}}" data-base="{{@base}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{@url}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{@brand}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:image" content="{{@site}}{{@a}}/img/og-{{@lang}}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="{{@theme_color}}">
+<link rel="icon" type="image/png" href="{{@a}}/img/favicon.png">
+<link rel="apple-touch-icon" href="{{@a}}/img/apple-touch-icon.png">
+<script id="os-detect">
+// <html> 에 js(스크롤 등장 등 JS 전용 스타일)와 기기 클래스(os-ios / os-android)를 단다 — 스토어 버튼 순서·강조에 쓴다
+(function (h) {
+  h.classList.add('js');
+  var ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) h.classList.add('os-ios');
+  else if (/Android/.test(ua)) h.classList.add('os-android');
+})(document.documentElement);
+</script>
+<script src="/assets/js/reveal.js" defer></script>
+<script src="/assets/js/cine.js" defer></script>
+<script src="{{@a}}/js/ring.js" defer></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="{{@a}}/css/dailick.css">
+</head>
+<body>
+<div class="page-grain" aria-hidden="true"></div>
+
+<header class="top in-down">
+  <nav class="topnav" aria-label="{{nav_label}}">
+    <div class="wrap topnav-inner">
+      <a class="brand" href="#hero"><img src="{{@a}}/img/app-icon.png" alt="" width="30" height="30">{{@brand}}</a>
+      <div class="topnav-right">
+        <a class="nav-link" href="#features">{{hero_tour}}</a>
+        <a class="nav-link" href="#faq">{{faq_title}}</a>
+        <a class="nav-cta" href="#cta">{{nav_download}}</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+   <div class="hero-stage">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow in-fade" style="--d:120ms">{{feat_eyebrow}}</p>
+        <h1>{{@hero_lines}}</h1>
+        <p class="hero-sub in-fade" style="--d:700ms">{{hero_sub}}</p>
+        <div class="store-btns in-fade" style="--d:880ms">{{@badges_hero}}</div>
+        <p class="store-note in-fade" style="--d:1000ms">{{hero_note}}</p>
+      </div>
+      <div class="hero-visual in-rise" style="--d:350ms">
+        <img class="phone phone-back" src="{{@shots}}/library-480.webp" srcset="{{@shots}}/library-480.webp 480w, {{@shots}}/library.webp 720w" sizes="(min-width: 1100px) 220px, (min-width: 768px) 190px, 40vw" alt="" width="720" height="1564" fetchpriority="low">
+        <img class="phone phone-front" src="{{@shots}}/today-480.webp" srcset="{{@shots}}/today-480.webp 480w, {{@shots}}/today.webp 720w" sizes="(min-width: 1100px) 270px, (min-width: 768px) 236px, 50vw" alt="{{hero_phone_alt}}" width="720" height="1564" fetchpriority="high">
+      </div>
+    </div>
+    <p class="hero-caption">{{hero_caption}}</p>
+    <div class="hero-staff" aria-hidden="true"><i style="top:0"></i><i style="top:25%"></i><i style="top:50%"></i><i style="top:75%"></i><i style="top:100%"></i></div>
+    <div class="hero-wordmark" aria-hidden="true" data-text="{{@brand}}" style="--word-vw:{{@wordmark_vw}}"></div>
+   </div>
+  </section>
+
+  <section id="ring" class="ring" data-play="{{ring_play}}" data-stop="{{ring_stop}}" data-heard="{{ring_heard}}" data-all="{{ring_all}}">
+    <div class="wrap try-inner">
+      <div class="section-head reveal">
+        <p class="eyebrow">{{ring_eyebrow}}</p>
+        <h2>{{ring_title}}</h2>
+        <p class="lead">{{ring_desc}}</p>
+        <p class="try-sound"><svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>{{ring_note}}</p>
+      </div>
+      <div class="ring-card reveal">
+        {{@staff}}
+        <div class="ring-live">
+          <div class="ring-dial">
+            {{@dial}}
+            <p class="ring-mid" aria-live="polite"><b class="ring-key">C</b><span class="ring-count">{{ring_start}}</span></p>
+          </div>
+          <button type="button" class="ring-play"><span class="ico" aria-hidden="true">▶</span> <span class="lbl">{{ring_play}}</span></button>
+        </div>
+        <p class="ring-fallback">{{ring_nojs}}</p>
+        <script type="application/json" id="ring-data">{{@ring_data}}</script>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">{{feat_eyebrow}}</p>
+        <h2>{{feat_title}}</h2>
+      </div>
+      <div class="fcards stack">
+      <div class="stack-slot" style="--i:0">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">01 · {{feat1_eyebrow}}</p>
+            <h3>{{feat1_t}}</h3>
+            <p class="fcard-desc">{{card1_d}}</p>
+          </div>
+          <div class="fcard-shot"><img src="{{@shots}}/capture.webp" alt="{{feat1_alt}}" width="720" height="1253" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:1">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">02 · {{feat2_eyebrow}}</p>
+            <h3>{{feat2_t}}</h3>
+            <p class="fcard-desc">{{card2_d}}</p>
+          </div>
+          <div class="fcard-shot"><img src="{{@shots}}/practice.webp" alt="{{feat2_alt}}" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:2">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">03 · {{feat3_eyebrow}}</p>
+            <h3>{{feat3_t}}</h3>
+            <p class="fcard-desc">{{card3_d}}</p>
+          </div>
+          <div class="fcard-shot"><img src="{{@shots}}/review.webp" alt="{{feat3_alt}}" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:3">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">04 · {{feat4_eyebrow}}</p>
+            <h3>{{feat4_t}}</h3>
+            <p class="fcard-desc">{{card4_d}}</p>
+          </div>
+          <div class="fcard-shot"><img src="{{@shots}}/detail.webp" alt="{{feat4_alt}}" width="720" height="1564" loading="lazy"></div>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="audience" class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">{{aud_eyebrow}}</p>
+      <h2>{{aud_title}}</h2>
+    </div>
+    <div class="aud reveal">
+      <article><p class="aud-num">01</p><h3>{{aud1_t}}</h3><p>{{aud1_d}}</p></article>
+      <article><p class="aud-num">02</p><h3>{{aud2_t}}</h3><p>{{aud2_d}}</p></article>
+      <article><p class="aud-num">03</p><h3>{{aud3_t}}</h3><p>{{aud3_d}}</p></article>
+    </div>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="wrap faq">
+      <div class="faq-head section-head reveal">
+        <p class="eyebrow">{{faq_eyebrow}}</p>
+        <h2>{{faq_title}}</h2>
+        <p class="lead">{{faq_lead}}</p>
+        <a class="faq-mail" href="mailto:tigerstone1263@gmail.com">{{faq_contact}} ↗</a>
+      </div>
+      <div class="faq-list reveal">
+        <details><summary>{{faq1_q}}</summary><p>{{faq1_a}}</p></details>
+        <details><summary>{{faq2_q}}</summary><p>{{faq2_a}}</p></details>
+        <details><summary>{{faq3_q}}</summary><p>{{faq3_a}}</p></details>
+        <details><summary>{{faq4_q}}</summary><p>{{faq4_a}}</p></details>
+        <details><summary>{{faq5_q}}</summary><p>{{faq5_a}}</p></details>
+        <details><summary>{{faq6_q}}</summary><p>{{faq6_a}}</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" class="wrap">
+    <div class="cta-card reveal">
+      <h2>{{hero_title}}</h2>
+      <div class="store-btns">{{@badges_cta}}</div>
+      <p class="store-note">{{hero_note}}</p>
+    </div>
+  </section>
+</main>
+
+<footer id="footer" class="footer">
+  <div class="wrap footer-inner">
+    <nav class="footer-links" aria-label="{{footer_nav_label}}">
+{{@policy_links}}      <a href="mailto:tigerstone1263@gmail.com">{{footer_contact}}</a>
+    </nav>
+    <p class="trademark">{{footer_tm}}</p>
+    <p class="copyright">© TigerStone1263</p>
+  </div>
+</footer>
+
+</body>
+</html>

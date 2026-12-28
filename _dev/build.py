@@ -5,6 +5,7 @@ JSON 에 없는 키가 템플릿(또는 계산값이 쓰는 문구)에 있으면
 같이 만드는 것: 앱 폴더의 정책 페이지(_dev/policy 원본 복사), 옛 /get/ 사본, sitemap.xml, 404.html(대소문자 틀린 주소 구제).
 """
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -100,9 +101,30 @@ STUDIO = {
     "template": DEV / "studio" / "template.html",
     "strings": DEV / "studio" / "strings",
 }
-for _a in APPS:
+# Dailick: 음감 훈련 앱이 아니라 릭 연습 앱이라 청음 맛보기 대신 12키 링을 둔다 → 템플릿이 따로다(껍데기 CSS·JS 는 함께 쓴다).
+# 앱이 한국어뿐이고 대한민국에만 내므로 페이지도 한국어 하나다(langs).
+# policy: /Dailick/PrivacyPolicy·TermsOfService 를 POLICY_PAGES 에 더하는 날 True 로 바꾸면 아래쪽에 두 링크가 생긴다
+# (앱 저장소 docs/release-checklist.md 5절: 전문가 검토를 마치기 전에는 올리지 않는다).
+DAILICK = {
+    "name": "Dailick", "title": "Dailick",
+    "base": "/Dailick/", "assets": "/Dailick/assets", "langs": ("ko",),
+    "template": DEV / "apps" / "Dailick" / "template.html", "strings": DEV / "apps" / "Dailick" / "strings",
+    "app_store_id": None, "play_id": "com.tigerstone.dailick",
+    "released": False, "policy": False, "theme_color": "#ffffff", "wordmark_vw": 30,
+}
+# 12키 링의 자료: 앱이 그린 그대로의 악보 외곽선(assets/web/notation.html)과 음 높이(viewLick). 순서는 앱의 링과 같다
+# (다시 만들 때: 앱의 viewLick·toScore 가 낸 12키 ABC 를 앱의 assets/web/notation.html draw(id, abc, 330) 에 넣어 나온 외곽선을 모은다)
+# 앱 화면(assets/img/shots/ko)은 앱 저장소 main 526097c 를 440×956(담기만 440×766) 3배로 띄워 찍고 폭 720 으로 줄인 것이다.
+# 앱 아이콘이 아직 없어 assets/img 의 아이콘 세 개는 사이트용 임시 표시(오선 위 음표 하나)다 — 아이콘이 정해지면 바꾼다
+DAILICK_KEYS = DEV / "apps" / "Dailick" / "keys.json"
+for _a in (*APPS, DAILICK):
     _a["shots"] = f"{_a['assets']}/img/shots"
-GROUPS = [STUDIO, *APPS]
+GROUPS = [STUDIO, *APPS, DAILICK]
+
+
+def langs(g):
+    return g.get("langs", LANGS)
+
 
 # 스토어에 등록된 루트 정책 파일은 바이트 하나도 바꾸지 않는다(policy_hashes.json) — 옛 앱 버전과 스토어 등록이 그 주소를 연다.
 # 앱 폴더의 정책 주소는 _dev/policy 의 원본을 바이트 그대로 복사한다. 내용은 원본에서 고치고 빌드한다.
@@ -191,11 +213,69 @@ def app_computed(lang, s, app):
 
 def studio_computed(lang, s, g):
     c = common(lang, s, g)
-    c.update({f"badges_{app['name']}": badges(app, s, "studio") for app in APPS})
+    c.update({f"badges_{app['name']}": badges(app, s, "studio") for app in (*APPS, DAILICK)})
+    return c
+
+
+# ---------- Dailick 의 12키 링 ----------
+LICK_WORDS = ("레", "파", "라", "도", "시", "솔", "파", "미")  # 이동도 계이름: 어느 키에서나 같다
+
+
+def key_name(k):
+    return k[0] + {"": "", "b": "♭", "#": "♯"}[k[1:]]
+
+
+def dailick_staff(data):
+    """C 메이저 악보. 스크립트가 없어도 보이고, ring.js 가 키를 바꿀 때 외곽선과 계이름 자리만 갈아 끼운다."""
+    first, w = data["keys"][0], data["w"]
+    lines = "".join(f'<line class="ln" x1="0" x2="{w + 1}" y1="{y}" y2="{y}"/>' for y in (0, 7.75, 15.5, 23.25, 31))
+    ink = "".join('<path' + (f' data-n="{n}"' if n >= 0 else "") + f' d="M{x} {y}{data["glyphs"][g]}"/>'
+                  for g, x, y, n in first["s"])
+    words = "".join(f'<text x="{x}" y="77">{t}</text>' for x, t in zip(first["x"], LICK_WORDS))
+    return (f'<svg class="ring-staff" viewBox="0 -30 {w + 1} 114" role="img" aria-label="{first["ko"]}">'
+            f'{lines}<g class="ring-ink">{ink}</g>{words}</svg>')
+
+
+def dailick_dial(data):
+    """앱의 key_ring.dart 와 같은 모양: 안쪽 .3125, 바깥 .496, 칸 사이 .018 라디안. 맨 위가 C 이고 시계 방향으로 4도씩."""
+    size, c = 320, 160
+    inner, outer, gap, step = size * .3125, size * .496, .018, math.pi / 6
+
+    def at(a, r):
+        return f"{c + r * math.sin(a):.2f} {c - r * math.cos(a):.2f}"
+
+    cells = []
+    for i, k in enumerate(data["keys"]):
+        a0, a1, m = i * step - step / 2 + gap, i * step + step / 2 - gap, (inner + outer) / 2
+        x, y = c + m * math.sin(i * step), c - m * math.cos(i * step)
+        now = i == 0
+        cells.append(
+            f'<g class="rk{" now" if now else ""}" role="button" tabindex="0" aria-pressed="{"true" if now else "false"}" aria-label="{k["ko"]}로 듣기">'
+            f'<path d="M{at(a0, outer)}A{outer:.2f} {outer:.2f} 0 0 1 {at(a1, outer)}L{at(a1, inner)}A{inner:.2f} {inner:.2f} 0 0 0 {at(a0, inner)}Z"/>'
+            f'<text x="{x:.1f}" y="{y:.1f}">{key_name(k["k"])}</text></g>')
+    return f'<svg viewBox="0 0 {size} {size}" role="group" aria-label="12개 키">' + "".join(cells) + "</svg>"
+
+
+def dailick_computed(lang, s, app):
+    data = json.loads(DAILICK_KEYS.read_text(encoding="utf-8"))
+    for k in data["keys"]:
+        k["name"] = key_name(k["k"])
+    c = common(lang, s, app)
+    c.update({
+        "brand": app["title"], "wordmark_vw": str(app["wordmark_vw"]), "theme_color": app["theme_color"],
+        "badges_hero": badges(app, s, "hero"), "badges_cta": badges(app, s, "footer-cta"),
+        "hero_lines": hero_lines(s["hero_title"]),
+        "staff": dailick_staff(data), "dial": dailick_dial(data),
+        "ring_data": json.dumps(data, ensure_ascii=False, separators=(",", ":")),
+        "policy_links": (f'      <a href="{app["base"]}PrivacyPolicy">{s["footer_privacy"]}</a>\n'
+                         f'      <a href="{app["base"]}TermsOfService">{s["footer_terms"]}</a>\n' if app["policy"] else ""),
+    })
     return c
 
 
 def computed(lang, s, g):
+    if g is DAILICK:
+        return dailick_computed(lang, s, g)
     return studio_computed(lang, s, g) if g is STUDIO else app_computed(lang, s, g)
 
 
@@ -230,6 +310,9 @@ def render(template, strings, calc):
 def sitemap(groups):
     urls = []
     for g in groups:
+        if len(langs(g)) == 1:  # 언어가 하나면 서로 가리킬 다른 언어 주소가 없다
+            urls.append(f"  <url>\n    <loc>{SITE + g['base']}</loc>\n  </url>")
+            continue
         alts = [(HREFLANG[l], SITE + lang_path(g["base"], l)) for l in LANGS] + [("x-default", SITE + g["base"])]
         links = "\n".join(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in alts)
         for l in LANGS:
@@ -240,7 +323,7 @@ def sitemap(groups):
 
 
 def known_paths(groups):
-    return [lang_path(g["base"], l) for g in groups for l in LANGS] + EXTRA_PATHS
+    return [lang_path(g["base"], l) for g in groups for l in langs(g)] + EXTRA_PATHS
 
 
 # GitHub Pages 는 주소의 대소문자를 구분한다(/absoluteear → 404). 맥은 대소문자만 다른 폴더를 둘 수 없으므로
@@ -298,7 +381,7 @@ def build(dev=DEV, root=ROOT):
         tpl_path = dev / g["template"].relative_to(DEV)
         str_dir = dev / g["strings"].relative_to(DEV)
         template = tpl_path.read_text(encoding="utf-8")
-        for lang in LANGS:
+        for lang in langs(g):
             src = str_dir / f"{lang}.json"
             if not src.exists():
                 print(f"[{g['name']}/{lang}] 문구 파일 없음: {src.name}", file=sys.stderr)

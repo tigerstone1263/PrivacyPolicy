@@ -34,6 +34,9 @@ const cases = [
   ['/pitchacademy', '/PitchAcademy/'],              // 첫 화면이 생긴 앱 폴더(2026-11-22)
   ['/pitchacademy/no-such-page', '/PitchAcademy/'],
   ['/pitchacademy/en', '/PitchAcademy/en/'],
+  ['/dailick', '/Dailick/'],
+  ['/DAILICK/index.html', '/Dailick/'],
+  ['/dailick/no-such-page', '/Dailick/'],
   ['/en/no-such-page', '/en/'],                     // 언어 폴더는 전처럼 그 언어 첫 화면으로
   ['/no-such-page', null],
   ['/AbsoluteEar/PrivacyPolicy', null],             // 이미 정식 주소면 다시 보내지 않는다(무한 이동 방지)

@@ -229,7 +229,7 @@ main > section.apps { padding-top: 56px; padding-bottom: 96px; overflow-x: clip;
   .app-card { padding: 44px 48px 48px; padding-right: 300px; }
   .sori-card { width: 230px; right: 44px; top: auto; bottom: 0; }
   .app-card--pa { margin-top: 0; }
-  .app-card--ae { padding-right: 48px; }
+  .app-card--ae, .app-card--dl { padding-right: 48px; }
 }
 
 /* ---------- 스토어 버튼 (AE 페이지와 같은 굴러가는 알약) ---------- */
