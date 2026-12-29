@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tigerstone1263.naran",
+      "sha256_cert_fingerprints": [
+        "C4:E6:18:9A:A1:18:CB:01:A1:EF:F7:EF:03:45:49:FB:7E:68:99:E4:CA:16:24:58:0C:46:D0:2F:6A:DD:F7:E4",
+        "73:2A:5C:39:0B:4B:0E:AE:DB:56:65:80:30:77:C7:8E:F9:55:85:99:16:EF:64:A8:59:55:AC:6E:FF:B6:65:CD",
+        "71:47:FC:1C:E1:4D:32:6B:39:37:0C:F1:F1:CA:96:64:30:6D:3A:C2:D4:83:83:9C:D6:68:BB:23:88:7A:DF:34",
+        "03:41:E0:4D:22:BC:5F:32:C4:E0:38:BE:1D:3C:17:C5:AB:40:E0:29:3F:6C:8D:48:EF:D9:F4:36:39:81:4B:98"
+      ]
+    }
+  }
+]
