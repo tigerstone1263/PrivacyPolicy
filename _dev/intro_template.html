@@ -16,11 +16,16 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{{@theme_color}}">
-<link rel="icon" type="image/png" href="{{@a}}/img/favicon.png">
+{{@itunes_meta}}<link rel="icon" type="image/png" href="{{@a}}/img/favicon.png">
 <link rel="apple-touch-icon" href="{{@a}}/img/apple-touch-icon.png">
 <script id="os-detect">
-// <html> 에 js(스크롤 등장 등 JS 전용 스타일)를 단다
-(function (h) { h.classList.add('js'); })(document.documentElement);
+// <html> 에 js(스크롤 등장 등 JS 전용 스타일)와 기기 클래스(os-ios / os-android)를 단다 — 스토어 버튼 순서·강조에 쓴다
+(function (h) {
+  h.classList.add('js');
+  var ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) h.classList.add('os-ios');
+  else if (/Android/.test(ua)) h.classList.add('os-android');
+})(document.documentElement);
 </script>
 <script src="/assets/js/reveal.js" defer></script>
 <script src="/assets/js/cine.js" defer></script>
@@ -103,9 +108,9 @@
   <div class="wrap footer-inner">
     <nav class="footer-links" aria-label="{{footer_nav_label}}">
       <a href="/{{@studio_lang_path}}">TigerStone1263</a>
-      <a href="mailto:tigerstone1263@gmail.com">{{footer_contact}}</a>
+{{@footer_links}}      <a href="mailto:tigerstone1263@gmail.com">{{footer_contact}}</a>
     </nav>
-    <p class="copyright">© TigerStone1263</p>
+{{@trademark}}    <p class="copyright">© TigerStone1263</p>
   </div>
 </footer>
 

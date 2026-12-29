@@ -8,10 +8,13 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <script>
 (function () {
-  var KNOWN = ["/", "/en/", "/zh/", "/PitchAcademy/", "/PitchAcademy/en/", "/PitchAcademy/zh/", "/AbsoluteEar/", "/AbsoluteEar/en/", "/AbsoluteEar/zh/", "/ChordCrush/", "/ChordCrush/en/", "/ChordCrush/zh/", "/Dailick/", "/SilentKnight/", "/HearO/", "/AbsoluteEar/get/", "/get/", "/AbsoluteEar/PrivacyPolicy", "/AbsoluteEar/TermsOfService", "/PitchAcademy/PrivacyPolicy", "/PitchAcademy/TermsOfService", "/ChordCrush/PrivacyPolicy", "/ChordCrush/TermsOfService", "/Naran/", "/Naran/PrivacyPolicy", "/Naran/TermsOfService", "/Naran/invite", "/AbsoluteEarPolicy.html", "/termsOfService.html", "/privacyPolicy.html", "/PitchRunner.html"];
+  var KNOWN = ["/", "/en/", "/zh/", "/PitchAcademy/", "/PitchAcademy/en/", "/PitchAcademy/zh/", "/AbsoluteEar/", "/AbsoluteEar/en/", "/AbsoluteEar/zh/", "/ChordCrush/", "/ChordCrush/en/", "/ChordCrush/zh/", "/Dailick/", "/PitchRunner/", "/SilentKnight/", "/HearO/", "/AbsoluteEar/get/", "/get/", "/AbsoluteEar/PrivacyPolicy", "/AbsoluteEar/TermsOfService", "/PitchAcademy/PrivacyPolicy", "/PitchAcademy/TermsOfService", "/ChordCrush/PrivacyPolicy", "/ChordCrush/TermsOfService", "/Naran/", "/Naran/PrivacyPolicy", "/Naran/TermsOfService", "/Naran/invite", "/AbsoluteEarPolicy.html", "/termsOfService.html", "/privacyPolicy.html", "/PitchRunner.html"];
   function key(p) { return p.toLowerCase().replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/+$/, ''); }
   var here, to = null;
   try { here = key(decodeURI(location.pathname)); } catch (e) { here = key(location.pathname); }
+  // 대소문자만 틀린 주소는 그 주소로 먼저 보낸다 — /PitchRunner/(소개)와 /PitchRunner.html(방침)은 아래 비교 키가 같다
+  var raw = location.pathname.toLowerCase();
+  for (var h = 0; h < KNOWN.length && !to; h++) if (KNOWN[h].toLowerCase() === raw) to = KNOWN[h];
   for (var i = 0; i < KNOWN.length && !to; i++) if (key(KNOWN[i]) === here) to = KNOWN[i];
   if (!to) {  // 앱 폴더 안의 모르는 주소는 그 앱 첫 화면으로(첫 화면이 있는 앱만 — 정책 쪽만 있는 앱은 보낼 곳이 없다)
     var seg = here.split('/')[1] || '';

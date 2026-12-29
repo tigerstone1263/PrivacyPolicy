@@ -136,17 +136,37 @@ DAILICK_KEYS = DEV / "apps" / "Dailick" / "keys.json"
 #   hero: 첫 화면에 놓는 앱 화면 두 장(앞, 뒤). features: 기능 카드마다 앱 화면 한 장. (파일 이름, 폭, 높이)
 #   faq: 자주 묻는 질문 개수
 #   forbidden: 이 페이지에 쓰면 안 되는 말과 까닭(check_site.py 가 막는다)
-def intro(name, title, key, langs, wordmark_vw, hero, features, faq, forbidden, wide=False):
+#   app_store_id·play_id: 이미 스토어에 있는 앱만 적는다 — 그러면 '만드는 중' 자리에 스토어 버튼 두 개가 놓인다
+#   links: 아래쪽에 더 두는 링크 (문구 키, 주소). 방침·약관처럼 이 틀 밖에 이미 있는 쪽을 가리킨다
+def intro(name, title, key, langs, wordmark_vw, hero, features, faq, forbidden, wide=False,
+          app_store_id=None, play_id=None, links=()):
     return {
         "name": name, "title": title, "key": key, "base": f"/{name}/", "assets": f"/{name}/assets", "langs": langs,
         "template": DEV / "intro_template.html", "strings": DEV / "apps" / name / "strings",
-        "app_store_id": None, "play_id": None, "released": False, "theme_color": "#ffffff",
-        "wordmark_vw": wordmark_vw, "wide": wide, "hero": hero, "features": features, "faq": faq,
-        "forbidden": forbidden,
+        "app_store_id": app_store_id, "play_id": play_id, "released": bool(app_store_id and play_id),
+        "theme_color": "#ffffff", "wordmark_vw": wordmark_vw, "wide": wide, "hero": hero, "features": features,
+        "faq": faq, "forbidden": forbidden, "links": links,
     }
 
 
 INTROS = [
+    # Pitch Runner: 두 스토어에 이미 있는 게임(Unity, 저장소 ~/Pitch Runner2). 게임 화면은 영어뿐이고, 소개는 한국어 한 쪽이다.
+    # 앱 화면(assets/img/shots/ko)은 게임 저장소 Builds/Store/1.0.6/iphone-large/ko 의 스토어 그림에서 문구와 틀을 빼고
+    # 게임 화면만 잘라 낸 것이다(1090×2268, 아래 끝은 스토어 그림에서 잘려 있다). 1.0.6 의 새 디자인이다.
+    # 문구는 스토어에 있는 1.0.5 와 1.0.6 에 모두 있는 것만 말한다 — 1.0.6 에서 새로 생기는 것(절대음감 모드, 정전,
+    # 멜로디 질주, 보너스 구간, 틀린 문제 다시 듣기)은 forbidden 으로 막아 두었다. 1.0.6 이 스토어에 나오면 풀고 더한다.
+    # 방침은 스토어에 걸린 루트의 /PitchRunner.html, 약관은 다른 저장소(TermsOfService)의 쪽이다.
+    intro("PitchRunner", "Pitch Runner", "pr", ("ko",), 19.4,
+          app_store_id="6759845986", play_id="com.TigerStone.PitchRunner",
+          links=(("footer_privacy", "/PitchRunner.html"),
+                 ("footer_terms", "https://tigerstone1263.github.io/TermsOfService/PitchRunnerTerms.html")),
+          hero=(("combo.webp", 720, 1498), ("howto.webp", 720, 1498)),
+          features=[("howto.webp", 720, 1498), ("fever.webp", 720, 1498), ("stages.webp", 720, 1498),
+                    ("instruments.webp", 720, 1498)],
+          faq=5,
+          forbidden={"절대음감": "1.0.6 에서 생기는 모드다(스토어는 아직 1.0.5)", "정전": "1.0.6 에서 생긴다",
+                     "멜로디": "멜로디 질주는 1.0.6 에서 생긴다", "보너스": "1.0.6 에서 생긴다",
+                     "다시 듣": "틀린 문제 다시 듣기가 1.0.5 에 있는지 확인되지 않았다"}),
     # Silent Knight: 저장소·Unity 프로젝트 이름은 EarAction 이지만 게임 제목은 Silent Knight 다(게임 저장소
     # docs/superpowers/specs/2026-12-22-title-scene-design.md, 한국어판도 영어 그대로). 화면의 글이 한국어뿐이라 한국어 한 쪽.
     # 앱 화면(assets/img/shots/ko)은 게임 저장소 docs/pictures 의 실제 게임 화면(2026-12-24 ~ 12-29)이고,
@@ -288,6 +308,7 @@ def intro_card(app, lang, s):
     k = app["key"]
     to = lang if lang in langs(app) else langs(app)[0]
     mark = "" if to == lang else f' hreflang="{HREFLANG[to]}"'
+    card_badges = badges(app, s, "studio") if app["released"] else f'<span class="store-soon">{s["making_label"]}</span>'
     return f"""        <article class="app-card app-card--plain reveal">
           <div class="app-head">
             <img class="app-icon" src="{app['assets']}/img/app-icon.png" alt="" width="72" height="72">
@@ -299,7 +320,7 @@ def intro_card(app, lang, s):
           <p class="app-desc">{s[k + '_desc']}</p>
           <div class="app-actions">
             <a class="app-more" href="{lang_path(app['base'], to)}"{mark}>{s[k + '_more']} <span aria-hidden="true">→</span></a>
-            <div class="store-btns"><span class="store-soon">{s['making_label']}</span></div>
+            <div class="store-btns">{card_badges}</div>
           </div>
         </article>
 """
@@ -334,6 +355,9 @@ def intro_computed(lang, s, app):
         "badges_hero": badges(app, s, "hero"), "badges_cta": badges(app, s, "footer-cta"),
         "hero_lines": hero_lines(s["hero_title"]),
         "studio_lang_path": "" if lang == "ko" else f"{lang}/",
+        "itunes_meta": f'<meta name="apple-itunes-app" content="app-id={app["app_store_id"]}">\n' if app["released"] else "",
+        "footer_links": "".join(f'      <a href="{href}">{s[k]}</a>\n' for k, href in app["links"]),
+        "trademark": f'    <p class="trademark">{s["footer_tm"]}</p>\n' if app["released"] else "",
         "hero_visual": (f'      <div class="hero-visual{wide} in-rise" style="--d:350ms">\n'
                         f'        {intro_shot(app, lang, back, "phone phone-back", "")}\n'
                         f'        {intro_shot(app, lang, front, "phone phone-front", s["hero_shot_alt"], lazy=False)}\n'
@@ -473,6 +497,9 @@ NOT_FOUND = """<!DOCTYPE html>
   function key(p) { return p.toLowerCase().replace(/\\/index\\.html$/, '/').replace(/\\.html$/, '').replace(/\\/+$/, ''); }
   var here, to = null;
   try { here = key(decodeURI(location.pathname)); } catch (e) { here = key(location.pathname); }
+  // 대소문자만 틀린 주소는 그 주소로 먼저 보낸다 — /PitchRunner/(소개)와 /PitchRunner.html(방침)은 아래 비교 키가 같다
+  var raw = location.pathname.toLowerCase();
+  for (var h = 0; h < KNOWN.length && !to; h++) if (KNOWN[h].toLowerCase() === raw) to = KNOWN[h];
   for (var i = 0; i < KNOWN.length && !to; i++) if (key(KNOWN[i]) === here) to = KNOWN[i];
   if (!to) {  // 앱 폴더 안의 모르는 주소는 그 앱 첫 화면으로(첫 화면이 있는 앱만 — 정책 쪽만 있는 앱은 보낼 곳이 없다)
     var seg = here.split('/')[1] || '';

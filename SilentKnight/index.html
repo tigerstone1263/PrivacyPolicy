@@ -19,8 +19,13 @@
 <link rel="icon" type="image/png" href="/SilentKnight/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/SilentKnight/assets/img/apple-touch-icon.png">
 <script id="os-detect">
-// <html> 에 js(스크롤 등장 등 JS 전용 스타일)를 단다
-(function (h) { h.classList.add('js'); })(document.documentElement);
+// <html> 에 js(스크롤 등장 등 JS 전용 스타일)와 기기 클래스(os-ios / os-android)를 단다 — 스토어 버튼 순서·강조에 쓴다
+(function (h) {
+  h.classList.add('js');
+  var ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) h.classList.add('os-ios');
+  else if (/Android/.test(ua)) h.classList.add('os-android');
+})(document.documentElement);
 </script>
 <script src="/assets/js/reveal.js" defer></script>
 <script src="/assets/js/cine.js" defer></script>

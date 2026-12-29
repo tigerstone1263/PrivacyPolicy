@@ -6,7 +6,7 @@
   "footer_contact": "문의하기",
   "footer_nav_label": "사이트 정보",
   "title": "TigerStone1263 — 음악을 듣는 귀를 키우는 앱",
-  "description": "TigerStone1263은 음감 훈련 앱 피치 아카데미와 Absolute Ear, 코드 퍼즐 게임 Chord Crush, 릭 연습 앱 Dailick을 만듭니다. 청음 게임 Silent Knight와 HearO도 만들고 있습니다.",
+  "description": "TigerStone1263은 음감 훈련 앱 피치 아카데미와 Absolute Ear, 청음 러닝 게임 Pitch Runner, 코드 퍼즐 게임 Chord Crush, 릭 연습 앱 Dailick을 만듭니다. 청음 게임 Silent Knight와 HearO도 만들고 있습니다.",
   "tagline": "음악을 듣는 귀를 키우는 앱을 만듭니다",
   "scroll_hint": "스크롤",
   "scene1_t": "듣고, 맞히고",
@@ -40,5 +40,8 @@
   "ho_line": "유령이 부르는 음을 듣고 맞히는 청음 게임",
   "ho_desc": "유령이 부르는 음을 듣고 건반으로 맞히며 살아남아요. 계이름과 음이름 두 가지 모드로 귀를 훈련하는 게임이에요.",
   "ho_more": "HearO 자세히 보기",
-  "making_label": "만드는 중"
+  "making_label": "만드는 중",
+  "pr_line": "달리면서 음감을 키우는 청음 러닝 게임",
+  "pr_desc": "소리를 듣고 정답 게이트로 달려요. 단음부터 코드, 텐션까지 아홉 챕터를 달리고, 랭킹과 친구 기록에 도전해요.",
+  "pr_more": "Pitch Runner 자세히 보기"
 }

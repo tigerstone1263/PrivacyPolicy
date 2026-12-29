@@ -583,10 +583,23 @@ def check_intro(app, lang):
     if ids != INTRO_SECTIONS:
         fail(f"{tag} 구역 순서/개수 불일치: {ids}")
     stores = [h for h in p.links if "apps.apple.com" in h or "play.google.com" in h]
-    if stores or html.count('<span class="store-soon">') != 2 or "apple-itunes-app" in metas:
-        fail(f"{tag} 출시 전에는 스토어 링크 없이 '출시 예정' 두 곳(첫 화면·마지막)만: {stores}")
-    if any("PrivacyPolicy" in h or "TermsOfService" in h for h in p.links):
-        fail(f"{tag} 방침·약관 쪽이 없는데 링크가 있음")
+    if app["released"]:  # 스토어에 있는 앱: 첫 화면과 마지막에 스토어 버튼 두 개씩, App Store 배너, 상표 고지
+        want = sorted([f"https://apps.apple.com/app/id{app['app_store_id']}"] * 2 +
+                      [build.play_url(app, z) for z in ("hero", "footer-cta")])
+        if sorted(stores) != want or '<span class="store-soon">' in html:
+            fail(f"{tag} 스토어 버튼이 첫 화면·마지막에 두 개씩이 아니거나 주소가 다름: {stores}")
+        if metas.get("apple-itunes-app") != f"app-id={app['app_store_id']}" or "Google LLC" not in text or "Apple Inc." not in text:
+            fail(f"{tag} App Store 배너나 스토어 상표 고지가 없음")
+    elif stores or html.count('<span class="store-soon">') != 2 or "apple-itunes-app" in metas:
+        fail(f"{tag} 출시 전에는 스토어 링크 없이 '만드는 중' 두 곳(첫 화면·마지막)만: {stores}")
+    # 방침·약관: build.INTROS 의 links 에 적은 것만 건다. 사이트 안의 주소는 파일이 있어야 한다
+    listed = [href for _, href in app["links"]]
+    for h in p.links:
+        if ("PrivacyPolicy" in h or "TermsOfService" in h or h.endswith(".html")) and h not in listed:
+            fail(f"{tag} build.INTROS 의 links 에 없는 문서 링크: {h}")
+    for href in listed:
+        if href not in p.links or (href.startswith("/") and not (ROOT / href.lstrip("/")).exists()):
+            fail(f"{tag} 아래쪽 링크가 없거나 가리키는 파일이 없음: {href}")
     if "mailto:tigerstone1263@gmail.com" not in p.links:
         fail(f"{tag} 문의 메일 없음")
     if html.count("<details") != app["faq"] or html.count('<article class="fcard') != len(app["features"]):
@@ -691,8 +704,12 @@ def check_studio(lang, rel):
         card = next((c for c in cards if f'href="{build.lang_path(app["base"], to)}"' in c), "")
         if not card or (f'hreflang="{HTML_LANG[to]}"' in card) != (to != lang):
             fail(f"{tag} {app['title']} 카드가 없거나 가는 곳의 언어 표시(hreflang)가 틀림")
-        elif "store-btn " in card or '<span class="store-soon">' not in card:
-            fail(f"{tag} {app['title']} 카드: 출시 전 앱은 '출시 예정'만")
+        elif app["released"] and not (card.count('class="store-btn ') == 2 and f"id{app['app_store_id']}" in card
+                                      and app["play_id"] in card and "utm_campaign%3Dstudio" in card
+                                      and '<span class="store-soon">' not in card):
+            fail(f"{tag} {app['title']} 카드: 스토어 버튼 두 개(App Store, Play utm studio)가 아님")
+        elif not app["released"] and ("store-btn " in card or '<span class="store-soon">' not in card):
+            fail(f"{tag} {app['title']} 카드: 출시 전 앱은 '만드는 중'만")
         elif f'src="{app["assets"]}/img/app-icon.png"' not in card or app["title"] not in card:
             fail(f"{tag} {app['title']} 카드에 그 앱의 아이콘이나 이름이 없음")
     # Dailick 은 한국어 페이지 하나다: 다른 언어 카드는 한국어라고 밝히고(hreflang) 그리로 보낸다

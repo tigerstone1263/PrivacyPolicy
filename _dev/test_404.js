@@ -44,6 +44,15 @@ const cases = [
   ['/dailick', '/Dailick/'],
   ['/DAILICK/index.html', '/Dailick/'],
   ['/dailick/no-such-page', '/Dailick/'],
+  ['/pitchrunner', '/PitchRunner/'],                // 첫 화면이 생긴 앱 폴더(2026-12-29). 방침 /PitchRunner.html 과 비교 키가 같다
+  ['/pitchrunner/', '/PitchRunner/'],
+  ['/pitchrunner/no-such-page', '/PitchRunner/'],
+  ['/pitchrunner.html', '/PitchRunner.html'],       // 대소문자만 틀린 방침 주소는 소개가 아니라 방침으로
+  ['/PITCHRUNNER.HTML', '/PitchRunner.html'],
+  ['/PitchRunner.html', null],
+  ['/PitchRunner/', null],
+  ['/silentknight', '/SilentKnight/'],
+  ['/hearo/no-such-page', '/HearO/'],
   ['/en/no-such-page', '/en/'],                     // 언어 폴더는 전처럼 그 언어 첫 화면으로
   ['/no-such-page', null],
   ['/AbsoluteEar/PrivacyPolicy', null],             // 이미 정식 주소면 다시 보내지 않는다(무한 이동 방지)

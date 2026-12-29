@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko" data-base="/PitchRunner/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch Runner — 달리면서 음감을 키우는 청음 러닝 게임</title>
+<meta name="description" content="소리를 듣고 정답 게이트로 달리는 청음 러닝 게임이에요. 단음부터 코드, 텐션까지 달리면서 음감을 키워요. iPhone, iPad, Android에서 무료로 시작할 수 있어요.">
+<link rel="canonical" href="https://tigerstone1263.com/PitchRunner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pitch Runner">
+<meta property="og:title" content="Pitch Runner — 달리면서 음감을 키우는 청음 러닝 게임">
+<meta property="og:description" content="소리를 듣고 정답 게이트로 달리는 청음 러닝 게임이에요. 단음부터 코드, 텐션까지 달리면서 음감을 키워요. iPhone, iPad, Android에서 무료로 시작할 수 있어요.">
+<meta property="og:url" content="https://tigerstone1263.com/PitchRunner/">
+<meta property="og:image" content="https://tigerstone1263.com/PitchRunner/assets/img/og-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-itunes-app" content="app-id=6759845986">
+<link rel="icon" type="image/png" href="/PitchRunner/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/PitchRunner/assets/img/apple-touch-icon.png">
+<script id="os-detect">
+// <html> 에 js(스크롤 등장 등 JS 전용 스타일)와 기기 클래스(os-ios / os-android)를 단다 — 스토어 버튼 순서·강조에 쓴다
+(function (h) {
+  h.classList.add('js');
+  var ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) h.classList.add('os-ios');
+  else if (/Android/.test(ua)) h.classList.add('os-android');
+})(document.documentElement);
+</script>
+<script src="/assets/js/reveal.js" defer></script>
+<script src="/assets/js/cine.js" defer></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/intro.css">
+</head>
+<body>
+<div class="page-grain" aria-hidden="true"></div>
+
+<header class="top in-down">
+  <nav class="topnav" aria-label="주 메뉴">
+    <div class="wrap topnav-inner">
+      <a class="brand" href="#hero"><img src="/PitchRunner/assets/img/app-icon.png" alt="" width="30" height="30">Pitch Runner</a>
+      <div class="topnav-right">
+        <a class="nav-link" href="#features">둘러보기</a>
+        <a class="nav-link" href="#faq">자주 묻는 질문</a>
+        <a class="nav-cta" href="#cta">다운로드</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+   <div class="hero-stage">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow in-fade" style="--d:120ms">청음 러닝 게임</p>
+        <h1><span class="in-blur h1-line" style="--d:250ms"><span class="nw">달리면서 키우는</span></span><span class="in-blur h1-line" style="--d:420ms"><span class="nw">음감</span></span></h1>
+        <p class="hero-sub in-fade" style="--d:700ms">게이트마다 다른 소리가 나요. 잘 듣고, 정답이라고 생각하는 쪽으로 화면을 밀어 달리는 청음 게임이에요.</p>
+        <div class="store-btns in-fade" style="--d:880ms"><a class="store-btn store-btn--apple btn-roll" href="https://apps.apple.com/app/id6759845986" aria-label="App Store에서 다운로드"><span class="btn-roll__label"><span class="btn-roll__inner"><span>App Store</span><span aria-hidden="true">App Store</span></span></span><span class="btn-roll__chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="store-btn store-btn--play btn-roll" href="https://play.google.com/store/apps/details?id=com.TigerStone.PitchRunner&referrer=utm_source%3Dhomepage%26utm_medium%3Dweb%26utm_campaign%3Dhero" aria-label="Google Play에서 다운로드"><span class="btn-roll__label"><span class="btn-roll__inner"><span>Google Play</span><span aria-hidden="true">Google Play</span></span></span><span class="btn-roll__chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
+        <p class="store-note in-fade" style="--d:1000ms">무료로 시작해요 · 게임 화면은 영어로 나와요</p>
+      </div>
+      <div class="hero-visual in-rise" style="--d:350ms">
+        <img class="phone phone-back" src="/PitchRunner/assets/img/shots/ko/howto.webp" alt="" width="720" height="1498" loading="lazy">
+        <img class="phone phone-front" src="/PitchRunner/assets/img/shots/ko/combo.webp" alt="Pitch Runner의 게임 화면. 정답 게이트를 통과해 8 combo와 Perfect!가 떠 있다" width="720" height="1498" fetchpriority="high">
+      </div>
+    </div>
+    <p class="hero-caption">귀를 믿고<br>달려요</p>
+    <div class="hero-wordmark" aria-hidden="true" data-text="Pitch Runner" style="--word-vw:19.4"></div>
+   </div>
+  </section>
+
+  <section id="features" class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Pitch Runner</p>
+        <h2>듣고, 고르고, <span class="nw">그대로 달려요</span></h2>
+      </div>
+      <div class="fcards stack">
+      <div class="stack-slot" style="--i:0">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">01 · 방법</p>
+            <h3>소리를 듣고 <span class="nw">정답 게이트로</span></h3>
+            <p class="fcard-desc">레인마다 나는 소리를 들어 보고, 정답음과 같은 소리가 나는 레인으로 화면을 밀어 이동해요.</p>
+          </div>
+          <div class="fcard-shot"><img src="/PitchRunner/assets/img/shots/ko/howto.webp" alt="게임 화면. 세 레인에 G#, F#, F 게이트가 서 있고 캐릭터가 가운데 레인을 달린다" width="720" height="1498" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:1">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">02 · 콤보</p>
+            <h3>연속으로 맞히면 <span class="nw">피버가 켜져요</span></h3>
+            <p class="fcard-desc">맞힐 때마다 콤보가 쌓이고 게이지가 차요. 게이지가 꽉 차면 피버가 되어 점수가 2배예요.</p>
+          </div>
+          <div class="fcard-shot"><img src="/PitchRunner/assets/img/shots/ko/fever.webp" alt="피버 중인 게임 화면. 위에 Fever x2가 적혀 있고 길이 분홍색으로 빛난다" width="720" height="1498" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:2">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">03 · 단계</p>
+            <h3>단음부터 <span class="nw">코드, 텐션까지</span></h3>
+            <p class="fcard-desc">단음, 음정, 코드, 전위, 텐션, 보이싱으로 이어지는 아홉 챕터를 차례로 올라가요.</p>
+          </div>
+          <div class="fcard-shot"><img src="/PitchRunner/assets/img/shots/ko/stages.webp" alt="텐션 문제가 나온 게임 화면. 세 레인에 9, #11, 13 게이트가 서 있다" width="720" height="1498" loading="lazy"></div>
+        </article>
+      </div>
+      <div class="stack-slot" style="--i:3">
+        <article class="fcard">
+          <div class="fcard-copy">
+            <p class="fcard-num">04 · 악기</p>
+            <h3>좋아하는 <span class="nw">악기 소리로</span></h3>
+            <p class="fcard-desc">피아노, 기타, 베이스, 브라스 같은 악기를 골라 그 소리로 문제를 들어요. 캐릭터도 바꿀 수 있어요.</p>
+          </div>
+          <div class="fcard-shot"><img src="/PitchRunner/assets/img/shots/ko/instruments.webp" alt="상점의 Sound 탭. E.Piano, Piano, E.Guitar, A.Guitar, Bass, Brass가 나와 있다" width="720" height="1498" loading="lazy"></div>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap">
+    <div class="faq">
+      <div class="faq-head section-head reveal">
+        <p class="eyebrow">궁금한 점</p>
+        <h2>자주 묻는 질문</h2>
+        <p class="lead">더 궁금한 점이 있으면 언제든 메일로 물어봐 주세요.</p>
+        <a class="faq-mail" href="mailto:tigerstone1263@gmail.com">메일 보내기 ↗</a>
+      </div>
+      <div class="faq-list reveal">
+        <details><summary>무료인가요?</summary><p>네. 무료로 할 수 있고, 광고와 인앱 결제가 있어요. 프리미엄을 구독하면 광고가 사라지고 에너지를 제한 없이 쓸 수 있어요.</p></details>
+        <details><summary>한국어로 할 수 있나요?</summary><p>게임 화면은 영어로 나와요. 문제는 소리로 나오고 답은 C, D, E 같은 음이름이나 코드 이름이라, 영어를 읽지 않아도 할 수 있어요.</p></details>
+        <details><summary>이어폰이 있어야 하나요?</summary><p>없어도 할 수 있지만, 이어폰을 끼면 더 잘 들려요.</p></details>
+        <details><summary>구독은 어떻게 해지하나요?</summary><p>App Store 또는 Google Play의 구독 설정에서 언제든 해지할 수 있어요.</p></details>
+        <details><summary>문의는 어디로 하나요?</summary><p><a href="mailto:tigerstone1263@gmail.com">tigerstone1263@gmail.com</a>으로 메일을 보내 주세요.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" class="wrap">
+    <div class="cta-card reveal">
+      <h2><span class="nw">달리면서 키우는</span><br><span class="nw">음감</span></h2>
+      <div class="store-btns"><a class="store-btn store-btn--apple btn-roll" href="https://apps.apple.com/app/id6759845986" aria-label="App Store에서 다운로드"><span class="btn-roll__label"><span class="btn-roll__inner"><span>App Store</span><span aria-hidden="true">App Store</span></span></span><span class="btn-roll__chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="store-btn store-btn--play btn-roll" href="https://play.google.com/store/apps/details?id=com.TigerStone.PitchRunner&referrer=utm_source%3Dhomepage%26utm_medium%3Dweb%26utm_campaign%3Dfooter-cta" aria-label="Google Play에서 다운로드"><span class="btn-roll__label"><span class="btn-roll__inner"><span>Google Play</span><span aria-hidden="true">Google Play</span></span></span><span class="btn-roll__chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
+      <p class="store-note">무료로 시작해요 · 게임 화면은 영어로 나와요</p>
+    </div>
+  </section>
+</main>
+
+<footer id="footer" class="footer">
+  <div class="wrap footer-inner">
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="/">TigerStone1263</a>
+      <a href="/PitchRunner.html">개인정보처리방침</a>
+      <a href="https://tigerstone1263.github.io/TermsOfService/PitchRunnerTerms.html">이용약관</a>
+      <a href="mailto:tigerstone1263@gmail.com">문의하기</a>
+    </nav>
+    <p class="trademark">Apple, Apple 로고, App Store는 미국 및 기타 국가에서 등록된 Apple Inc.의 상표입니다. Google Play 및 Google Play 로고는 Google LLC의 상표입니다.</p>
+    <p class="copyright">© TigerStone1263</p>
+  </div>
+</footer>
+
+</body>
+</html>
