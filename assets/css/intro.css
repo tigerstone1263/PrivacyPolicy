@@ -1,0 +1,25 @@
+/* 만드는 중인 앱의 소개 페이지(_dev/intro_template.html)에만 쓰는 것. 나머지는 앱 페이지 공용 /assets/css/app.css.
+   색을 더하지 않는다: 페이지의 색은 앱 화면에서만 나온다. */
+.hero-sub { text-wrap: balance; }
+/* 세로 화면: 첫 화면의 위쪽(제목과 주요 내용)이 카드 안에 다 들어오게 공용보다 높게 둔다 */
+.fcard-shot { height: auto; aspect-ratio: 1; max-height: 400px; }
+
+/* 가로로 하는 게임: 휴대폰 두 대 대신 가로 화면 두 장을 위아래로 엇갈려 놓는다 */
+.hero-visual.wide { width: min(520px, 100%); padding-bottom: clamp(40px, 7vw, 96px); }
+.wide .phone { border-radius: 16px; border-width: 4px; }
+.wide .phone-front { width: 84%; margin-left: 0; }
+.wide .phone-back { width: 64%; margin-right: 0; margin-top: 46%; }
+/* 기능 카드의 가로 화면은 자르지 않고 한 장을 다 보여 준다 */
+.fcard-shot.wide { aspect-ratio: auto; max-height: none; overflow: visible; padding-bottom: clamp(24px, 4vw, 48px); }
+.fcard-shot.wide img { width: 100%; align-self: center; border-width: 4px; border-bottom-width: 4px; border-bottom-style: solid; border-radius: 16px; }
+@media (min-width: 768px) {
+  .hero-visual.wide { width: 560px; }
+  .wide .phone-front { width: 84%; }
+  .wide .phone-back { width: 64%; }
+  .fcard.wide { grid-template-columns: .8fr 1.2fr; }
+}
+@media (min-width: 1100px) {
+  .hero-visual.wide { width: 560px; }
+  .wide .phone-front { width: 84%; }
+  .wide .phone-back { width: 64%; }
+}

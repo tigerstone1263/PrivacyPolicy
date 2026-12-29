@@ -126,9 +126,42 @@ DAILICK = {
 # 앱 화면(assets/img/shots/ko)은 앱 저장소 main 526097c 를 440×956(담기만 440×766) 3배로 띄워 찍고 폭 720 으로 줄인 것이다.
 # 앱 아이콘이 아직 없어 assets/img 의 아이콘 세 개는 사이트용 임시 표시(오선 위 음표 하나)다 — 아이콘이 정해지면 바꾼다
 DAILICK_KEYS = DEV / "apps" / "Dailick" / "keys.json"
-for _a in (*APPS, DAILICK):
+
+
+# 만드는 중인 앱의 소개 페이지. 틀(_dev/intro_template.html)과 /assets/css/intro.css 를 함께 쓰고, 문구와 앱 화면만 다르다.
+# 스토어에 아직 없으므로 스토어 버튼 자리는 모두 '출시 예정'이고, 방침·약관 쪽은 없다(앱을 스토어에 올릴 때 만든다).
+#   key: 스튜디오 첫 화면 카드 문구의 머리말(<key>_line·_desc·_more)
+#   wide: 가로로 하는 게임이면 True(휴대폰 틀 대신 가로 화면 틀)
+#   hero: 첫 화면에 놓는 앱 화면 두 장(앞, 뒤). features: 기능 카드마다 앱 화면 한 장. (파일 이름, 폭, 높이)
+#   faq: 자주 묻는 질문 개수
+#   forbidden: 이 페이지에 쓰면 안 되는 말과 까닭(check_site.py 가 막는다)
+def intro(name, title, key, langs, wordmark_vw, hero, features, faq, forbidden, wide=False):
+    return {
+        "name": name, "title": title, "key": key, "base": f"/{name}/", "assets": f"/{name}/assets", "langs": langs,
+        "template": DEV / "intro_template.html", "strings": DEV / "apps" / name / "strings",
+        "app_store_id": None, "play_id": None, "released": False, "theme_color": "#ffffff",
+        "wordmark_vw": wordmark_vw, "wide": wide, "hero": hero, "features": features, "faq": faq,
+        "forbidden": forbidden,
+    }
+
+
+INTROS = [
+    # Silent Knight: 저장소·Unity 프로젝트 이름은 EarAction 이지만 게임 제목은 Silent Knight 다(게임 저장소
+    # docs/superpowers/specs/2026-12-22-title-scene-design.md, 한국어판도 영어 그대로). 화면의 글이 한국어뿐이라 한국어 한 쪽.
+    # 앱 화면(assets/img/shots/ko)은 게임 저장소 docs/pictures 의 실제 게임 화면(2026-12-24 ~ 12-29)이고,
+    # 게임에 아이콘이 아직 없어 아이콘 세 개는 게임 안 깃발에 쓰는 왕국 문장(하프와 검)이다 — 아이콘이 정해지면 바꾼다.
+    intro("SilentKnight", "Silent Knight", "sk", ("ko",), 19.8, wide=True,
+          hero=(("castle.webp", 1280, 720), ("bridge-done.webp", 1180, 663)),
+          features=[("fight.webp", 1280, 720), ("sword-art.webp", 900, 506), ("bridge.webp", 1180, 663),
+                    ("pet.webp", 640, 360)],
+          faq=4,
+          forbidden={"EarAction": "프로젝트 이름이지 게임 제목이 아니다", "늑대 왕": "아직 게임에 들어가지 않았다(작업 중)",
+                     "20시간": "목표일 뿐이다", "게임패드": "지원하는지 확인되지 않았다", "Steam": "출시할 곳을 아직 알리지 않는다",
+                     "스팀": "출시할 곳을 아직 알리지 않는다"}),
+]
+for _a in (*APPS, DAILICK, *INTROS):
     _a["shots"] = f"{_a['assets']}/img/shots"
-GROUPS = [STUDIO, *APPS, DAILICK]
+GROUPS = [STUDIO, *APPS, DAILICK, *INTROS]
 
 
 def langs(g):
@@ -232,6 +265,71 @@ def app_computed(lang, s, app):
 def studio_computed(lang, s, g):
     c = common(lang, s, g)
     c.update({f"badges_{app['name']}": badges(app, s, "studio") for app in (*APPS, DAILICK)})
+    c["intro_cards"] = "".join(intro_card(app, lang, s) for app in INTROS)
+    c["marquee"] = "".join(f"<span>TigerStone1263</span><span>{app['title']}</span>"
+                           for app in (*APPS, DAILICK, *INTROS)) * 2
+    return c
+
+
+def intro_card(app, lang, s):
+    """스튜디오 첫 화면의 앱 카드. 다른 언어 페이지가 없는 앱은 가는 곳의 언어를 밝힌다(hreflang)."""
+    k = app["key"]
+    to = lang if lang in langs(app) else langs(app)[0]
+    mark = "" if to == lang else f' hreflang="{HREFLANG[to]}"'
+    return f"""        <article class="app-card app-card--plain reveal">
+          <div class="app-head">
+            <img class="app-icon" src="{app['assets']}/img/app-icon.png" alt="" width="72" height="72">
+            <div>
+              <h3>{app['title']}</h3>
+              <p class="app-line">{s[k + '_line']}</p>
+            </div>
+          </div>
+          <p class="app-desc">{s[k + '_desc']}</p>
+          <div class="app-actions">
+            <a class="app-more" href="{lang_path(app['base'], to)}"{mark}>{s[k + '_more']} <span aria-hidden="true">→</span></a>
+            <div class="store-btns">{badges(app, s, 'studio')}</div>
+          </div>
+        </article>
+"""
+
+
+# ---------- 만드는 중인 앱의 소개 페이지 ----------
+def intro_shot(app, lang, shot, cls, alt, sizes=None, lazy=True):
+    name, w, h = shot
+    more = f' class="{cls}"' if cls else ""
+    load = ' loading="lazy"' if lazy else ' fetchpriority="high"'
+    return f'<img{more} src="{app["shots"]}/{lang}/{name}" alt="{alt}" width="{w}" height="{h}"{load}>'
+
+
+def intro_computed(lang, s, app):
+    c = common(lang, s, app)
+    wide = " wide" if app["wide"] else ""
+    front, back = app["hero"]
+    cards = []
+    for i, shot in enumerate(app["features"], 1):
+        cards.append(f"""      <div class="stack-slot" style="--i:{i - 1}">
+        <article class="fcard{wide}">
+          <div class="fcard-copy">
+            <p class="fcard-num">{i:02d} · {s[f'feat{i}_eyebrow']}</p>
+            <h3>{s[f'feat{i}_t']}</h3>
+            <p class="fcard-desc">{s[f'feat{i}_d']}</p>
+          </div>
+          <div class="fcard-shot{wide}">{intro_shot(app, lang, shot, "", s[f'feat{i}_alt'])}</div>
+        </article>
+      </div>""")
+    c.update({
+        "brand": app["title"], "wordmark_vw": str(app["wordmark_vw"]), "theme_color": app["theme_color"],
+        "badges_hero": badges(app, s, "hero"), "badges_cta": badges(app, s, "footer-cta"),
+        "hero_lines": hero_lines(s["hero_title"]),
+        "studio_lang_path": "" if lang == "ko" else f"{lang}/",
+        "hero_visual": (f'      <div class="hero-visual{wide} in-rise" style="--d:350ms">\n'
+                        f'        {intro_shot(app, lang, back, "phone phone-back", "")}\n'
+                        f'        {intro_shot(app, lang, front, "phone phone-front", s["hero_shot_alt"], lazy=False)}\n'
+                        f'      </div>'),
+        "fcards": "\n".join(cards),
+        "faq_items": "\n".join(f'        <details><summary>{s[f"faq{i}_q"]}</summary><p>{s[f"faq{i}_a"]}</p></details>'
+                                for i in range(1, app["faq"] + 1)),
+    })
     return c
 
 
@@ -294,6 +392,8 @@ def dailick_computed(lang, s, app):
 def computed(lang, s, g):
     if g is DAILICK:
         return dailick_computed(lang, s, g)
+    if g in INTROS:
+        return intro_computed(lang, s, g)
     return studio_computed(lang, s, g) if g is STUDIO else app_computed(lang, s, g)
 
 
