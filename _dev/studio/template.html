@@ -135,35 +135,7 @@
             <div class="store-btns">{{@badges_AbsoluteEar}}</div>
           </div>
         </article>
-        <article class="app-card app-card--cc reveal">
-          <div class="app-head">
-            <img class="app-icon" src="/ChordCrush/assets/img/app-icon.png" alt="" width="72" height="72">
-            <div>
-              <h3>Chord Crush</h3>
-              <p class="app-line">{{cc_line}}</p>
-            </div>
-          </div>
-          <p class="app-desc">{{cc_desc}}</p>
-          <div class="app-actions">
-            <a class="app-more" href="/ChordCrush/{{@app_lang_path}}">{{cc_more}} <span aria-hidden="true">→</span></a>
-            <div class="store-btns">{{@badges_ChordCrush}}</div>
-          </div>
-        </article>
-        <article class="app-card app-card--dl reveal">
-          <div class="app-head">
-            <img class="app-icon" src="/Dailick/assets/img/app-icon.png" alt="" width="72" height="72">
-            <div>
-              <h3>Dailick</h3>
-              <p class="app-line">{{dl_line}}</p>
-            </div>
-          </div>
-          <p class="app-desc">{{dl_desc}}</p>
-          <div class="app-actions">
-            <a class="app-more" href="/Dailick/"{{dl_hreflang}}>{{dl_more}} <span aria-hidden="true">→</span></a>
-            <div class="store-btns">{{@badges_Dailick}}</div>
-          </div>
-        </article>
-{{@intro_cards}}      </div>
+{{@card_ChordCrush}}{{@card_Dailick}}{{@intro_cards}}      </div>
     </div>
   </section>
 </main>

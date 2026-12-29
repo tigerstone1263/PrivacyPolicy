@@ -22,6 +22,10 @@ APP_STORE_PT = None
 # released=False 인 앱은 스토어 버튼 자리에 '출시 예정'을 두고 스토어 주소·App Store 배너·설치 QR 을 넣지 않는다
 # (스토어에 아직 없는 주소로 보내지 않으려고). 출시하는 날 True 로 바꾸고 빌드한다.
 # mascot=True 인 앱만 소리(Pitch Academy 마스코트)를 첫 화면·청음 맛보기·마지막 구역에 둔다.
+# hidden=True 인 앱은 아직 내보이지 않는다(소유자 결정 2026-12-29: 스토어에 나온 앱과 심사 중인 Pitch Academy 만 보인다).
+# 스튜디오 첫 화면의 카드·앱 이름 띠·소개 문장과 sitemap 에서 빠지고, 그 앱의 페이지에는 검색에 나오지 않게 noindex 가 붙는다.
+# 페이지와 방침·약관 주소는 그대로 열린다 — 스토어 심사와 앱이 그 주소를 쓴다. 내보일 때는 hidden 을 지우고
+# 스튜디오 문구(_dev/studio/strings)의 description 에 앱을 더한다. 스토어에 나온 앱을 숨겨 두면 check_site.py 가 막는다.
 APPS = [
     {
         "name": "PitchAcademy", "title": "Pitch Academy",
@@ -49,6 +53,7 @@ APPS = [
         "app_store_id": None, "play_id": None,
         "released": False, "mascot": False, "qr": False, "theme_color": "#2c3048",
         "wordmark_vw": 19.3,  # 글자 폭 515.4px @100px
+        "hidden": True,
     },
 ]
 APP = {a["name"]: a for a in APPS}
@@ -119,7 +124,7 @@ DAILICK = {
     "base": "/Dailick/", "assets": "/Dailick/assets", "langs": ("ko",),
     "template": DEV / "apps" / "Dailick" / "template.html", "strings": DEV / "apps" / "Dailick" / "strings",
     "app_store_id": None, "play_id": "com.tigerstone.dailick",
-    "released": False, "policy": False, "theme_color": "#ffffff", "wordmark_vw": 30,
+    "released": False, "policy": False, "theme_color": "#ffffff", "wordmark_vw": 30, "hidden": True,
 }
 # 12키 링의 자료: 앱이 그린 그대로의 악보 외곽선(assets/web/notation.html)과 음 높이(viewLick). 순서는 앱의 링과 같다
 # (다시 만들 때: 앱의 viewLick·toScore 가 낸 12키 ABC 를 앱의 assets/web/notation.html draw(id, abc, 330) 에 넣어 나온 외곽선을 모은다)
@@ -139,13 +144,13 @@ DAILICK_KEYS = DEV / "apps" / "Dailick" / "keys.json"
 #   app_store_id·play_id: 이미 스토어에 있는 앱만 적는다 — 그러면 '만드는 중' 자리에 스토어 버튼 두 개가 놓인다
 #   links: 아래쪽에 더 두는 링크 (문구 키, 주소). 방침·약관처럼 이 틀 밖에 이미 있는 쪽을 가리킨다
 def intro(name, title, key, langs, wordmark_vw, hero, features, faq, forbidden, wide=False,
-          app_store_id=None, play_id=None, links=()):
+          app_store_id=None, play_id=None, links=(), hidden=False):
     return {
         "name": name, "title": title, "key": key, "base": f"/{name}/", "assets": f"/{name}/assets", "langs": langs,
         "template": DEV / "intro_template.html", "strings": DEV / "apps" / name / "strings",
         "app_store_id": app_store_id, "play_id": play_id, "released": bool(app_store_id and play_id),
         "theme_color": "#ffffff", "wordmark_vw": wordmark_vw, "wide": wide, "hero": hero, "features": features,
-        "faq": faq, "forbidden": forbidden, "links": links,
+        "faq": faq, "forbidden": forbidden, "links": links, "hidden": hidden,
     }
 
 
@@ -171,7 +176,7 @@ INTROS = [
     # docs/superpowers/specs/2026-12-22-title-scene-design.md, 한국어판도 영어 그대로). 화면의 글이 한국어뿐이라 한국어 한 쪽.
     # 앱 화면(assets/img/shots/ko)은 게임 저장소 docs/pictures 의 실제 게임 화면(2026-12-24 ~ 12-29)이고,
     # 게임에 아이콘이 아직 없어 아이콘 세 개는 게임 안 깃발에 쓰는 왕국 문장(하프와 검)이다 — 아이콘이 정해지면 바꾼다.
-    intro("SilentKnight", "Silent Knight", "sk", ("ko",), 19.8, wide=True,
+    intro("SilentKnight", "Silent Knight", "sk", ("ko",), 19.8, wide=True, hidden=True,
           hero=(("castle.webp", 1280, 720), ("bridge-done.webp", 1180, 663)),
           features=[("fight.webp", 1280, 720), ("sword-art.webp", 900, 506), ("bridge.webp", 1180, 663),
                     ("pet.webp", 640, 360)],
@@ -182,7 +187,7 @@ INTROS = [
     # HearO: 앱 화면이 한국어뿐이라 한국어 한 쪽. 앱 화면(assets/img/shots/ko)은 앱 저장소 feat/growth-g4b dbcb85f 를
     # macOS 디버그 빌드로 띄워 800×450 3배로 찍은 것이다(봇이 한 판을 실제로 했다). 유령과 보스는 지금 앱이 그리는 그대로 단색 원이다.
     # 앱 아이콘이 아직 Flutter 기본값이라 아이콘 세 개는 게임 화면에서 캐릭터를 잘라 낸 것이다 — 아이콘이 정해지면 바꾼다.
-    intro("HearO", "HearO", "ho", ("ko",), 30, wide=True,
+    intro("HearO", "HearO", "ho", ("ko",), 30, wide=True, hidden=True,
           hero=(("play.webp", 1280, 720), ("home.webp", 1280, 720)),
           features=[("boss.webp", 1280, 720), ("modes.webp", 1280, 720), ("levelup.webp", 1280, 720),
                     ("clear.webp", 1280, 720)],
@@ -198,6 +203,43 @@ GROUPS = [STUDIO, *APPS, DAILICK, *INTROS]
 
 def langs(g):
     return g.get("langs", LANGS)
+
+
+def hidden(g):
+    return bool(g.get("hidden"))
+
+
+# 스튜디오 첫 화면의 Chord Crush·Dailick 카드. 숨긴 앱이면 내지 않는다(studio_computed)
+CARD_ChordCrush = """        <article class="app-card app-card--cc reveal">
+          <div class="app-head">
+            <img class="app-icon" src="/ChordCrush/assets/img/app-icon.png" alt="" width="72" height="72">
+            <div>
+              <h3>Chord Crush</h3>
+              <p class="app-line">{{cc_line}}</p>
+            </div>
+          </div>
+          <p class="app-desc">{{cc_desc}}</p>
+          <div class="app-actions">
+            <a class="app-more" href="/ChordCrush/{{@app_lang_path}}">{{cc_more}} <span aria-hidden="true">→</span></a>
+            <div class="store-btns">{{@badges_ChordCrush}}</div>
+          </div>
+        </article>
+"""
+CARD_Dailick = """        <article class="app-card app-card--dl reveal">
+          <div class="app-head">
+            <img class="app-icon" src="/Dailick/assets/img/app-icon.png" alt="" width="72" height="72">
+            <div>
+              <h3>Dailick</h3>
+              <p class="app-line">{{dl_line}}</p>
+            </div>
+          </div>
+          <p class="app-desc">{{dl_desc}}</p>
+          <div class="app-actions">
+            <a class="app-more" href="/Dailick/"{{dl_hreflang}}>{{dl_more}} <span aria-hidden="true">→</span></a>
+            <div class="store-btns">{{@badges_Dailick}}</div>
+          </div>
+        </article>
+"""
 
 
 # 스토어에 등록된 루트 정책 파일은 바이트 하나도 바꾸지 않는다(policy_hashes.json) — 옛 앱 버전과 스토어 등록이 그 주소를 연다.
@@ -257,6 +299,7 @@ def common(lang, s, g):
         "site": SITE,
         "shots": f"{g['shots']}/{lang}",
         "lang_banner": LANG_BANNER.format(base=base) if lang == "ko" else "",
+        "robots": '<meta name="robots" content="noindex">\n' if hidden(g) else "",
         **{f"cur_{l}": 'aria-current="true"' if l == lang else "" for l in LANGS},
     }
 
@@ -297,9 +340,11 @@ def app_computed(lang, s, app):
 def studio_computed(lang, s, g):
     c = common(lang, s, g)
     c.update({f"badges_{app['name']}": badges(app, s, "studio") for app in (*APPS, DAILICK)})
-    c["intro_cards"] = "".join(intro_card(app, lang, s) for app in INTROS)
-    c["marquee"] = "".join(f"<span>TigerStone1263</span><span>{app['title']}</span>"
-                           for app in (*APPS, DAILICK, *INTROS)) * 2
+    c["intro_cards"] = "".join(intro_card(app, lang, s) for app in INTROS if not hidden(app))
+    shown = [app for app in (*APPS, DAILICK, *INTROS) if not hidden(app)]
+    c["marquee"] = "".join(f"<span>TigerStone1263</span><span>{app['title']}</span>" for app in shown) * 2
+    c["card_ChordCrush"] = "" if hidden(APP["ChordCrush"]) else render(CARD_ChordCrush, s, c)
+    c["card_Dailick"] = "" if hidden(DAILICK) else render(CARD_Dailick, s, c)
     return c
 
 
@@ -464,6 +509,8 @@ def render(template, strings, calc):
 def sitemap(groups):
     urls = []
     for g in groups:
+        if hidden(g):  # 아직 내보이지 않는 앱
+            continue
         if len(langs(g)) == 1:  # 언어가 하나면 서로 가리킬 다른 언어 주소가 없다
             urls.append(f"  <url>\n    <loc>{SITE + g['base']}</loc>\n  </url>")
             continue

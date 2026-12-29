@@ -633,13 +633,25 @@ def check_intro_css():
         fail("[intro.css] 색·그라데이션·블러를 더함 (페이지의 색은 앱 화면에서만 나온다)")
 
 
+def check_hidden():
+    """숨긴 앱의 페이지는 검색에 나오지 않게 noindex 가 있고, 보이는 앱의 페이지에는 없다. 스토어에 나온 앱은 숨기지 않는다."""
+    mark = '<meta name="robots" content="noindex">'
+    for g in (*APPS, DL, *INTROS):
+        if build.hidden(g) and g["released"]:
+            fail(f"[{g['name']}] 스토어에 나온 앱인데 hidden 이다 — build.py 에서 hidden 을 지우고 스튜디오 소개 문장에 더한다")
+        for lang in build.langs(g):
+            html = (ROOT / build.out_file(g["base"], lang)).read_text(encoding="utf-8")
+            if (mark in html) != build.hidden(g):
+                fail(f"[{g['name']}/{lang}] noindex 가 hidden({build.hidden(g)})과 맞지 않음")
+
+
 def check_sitemap():
     f = ROOT / "sitemap.xml"
     if not f.exists():
         fail("sitemap.xml 없음")
         return
     xml = f.read_text(encoding="utf-8")
-    want = [SITE + build.lang_path(g["base"], l) for g in build.GROUPS for l in build.langs(g)]
+    want = [SITE + build.lang_path(g["base"], l) for g in build.GROUPS if not build.hidden(g) for l in build.langs(g)]
     single = [SITE + p for p in build.SINGLE_URL_PAGES]
     want += single
     if sorted(re.findall(r"<loc>([^<]+)</loc>", xml)) != sorted(want):
@@ -696,10 +708,17 @@ def check_studio(lang, rel):
         fail(f"{tag} title 없음")
     # 앱으로 가는 길: 앱마다 카드 하나 — 같은 언어의 앱 페이지, 스토어 버튼 2개(utm studio) 또는 출시 예정
     cards = re.findall(r'<article class="app-card[^"]*".*?</article>', html, re.S)
-    if len(cards) != len(APPS) + 1 + len(INTROS):
-        fail(f"{tag} 앱 카드 {len(cards)}개 ({len(APPS) + 1 + len(INTROS)}개여야 함)")
+    shown = [a for a in (*APPS, DL, *INTROS) if not build.hidden(a)]
+    if len(cards) != len(shown):
+        fail(f"{tag} 앱 카드 {len(cards)}개 ({len(shown)}개여야 함)")
+    # 숨긴 앱(build 의 hidden): 첫 화면 어디에도 이름과 링크가 없다
+    for app in (*APPS, DL, *INTROS):
+        if build.hidden(app) and (f'"{app["base"]}' in html or app["title"] in html):
+            fail(f"{tag} 숨긴 앱 {app['title']} 이 첫 화면에 보임")
     # 만드는 중인 앱: 그 언어 페이지가 있으면 그리로, 없으면 있는 언어 페이지로 보내며 그 언어를 밝힌다. 스토어 버튼 없이 '출시 예정'
     for app in INTROS:
+        if build.hidden(app):
+            continue
         to = lang if lang in build.langs(app) else build.langs(app)[0]
         card = next((c for c in cards if f'href="{build.lang_path(app["base"], to)}"' in c), "")
         if not card or (f'hreflang="{HTML_LANG[to]}"' in card) != (to != lang):
@@ -714,11 +733,15 @@ def check_studio(lang, rel):
             fail(f"{tag} {app['title']} 카드에 그 앱의 아이콘이나 이름이 없음")
     # Dailick 은 한국어 페이지 하나다: 다른 언어 카드는 한국어라고 밝히고(hreflang) 그리로 보낸다
     dl = next((c for c in cards if f'href="{DL["base"]}"' in c), "")
-    if not dl or ('hreflang="ko"' in dl) != (lang != "ko"):
+    if build.hidden(DL):
+        pass
+    elif not dl or ('hreflang="ko"' in dl) != (lang != "ko"):
         fail(f"{tag} Dailick 카드가 없거나 한국어 페이지 표시(hreflang)가 틀림")
     elif not DL["released"] and ("store-btn " in dl or '<span class="store-soon">' not in dl):
         fail(f"{tag} Dailick 카드: 출시 전 앱은 '출시 예정'만")
     for app in APPS:
+        if build.hidden(app):
+            continue
         card = next((c for c in cards if f'href="{build.lang_path(app["base"], lang)}"' in c), "")
         if not card:
             fail(f"{tag} 같은 언어 {app['title']} 페이지로 가는 카드 없음")
@@ -1390,6 +1413,7 @@ def main():
         for lang in build.langs(app):
             check_intro(app, lang)
     check_intro_css()
+    check_hidden()
     check_sitemap()
     check_mascot_matches_app()
     check_reveal_needs_js()
