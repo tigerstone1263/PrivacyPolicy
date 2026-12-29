@@ -129,7 +129,8 @@ DAILICK_KEYS = DEV / "apps" / "Dailick" / "keys.json"
 
 
 # 만드는 중인 앱의 소개 페이지. 틀(_dev/intro_template.html)과 /assets/css/intro.css 를 함께 쓰고, 문구와 앱 화면만 다르다.
-# 스토어에 아직 없으므로 스토어 버튼 자리는 모두 '출시 예정'이고, 방침·약관 쪽은 없다(앱을 스토어에 올릴 때 만든다).
+# 스토어에 아직 없고 출시일도 정하지 않았으므로 스토어 버튼 자리는 모두 '만드는 중'이고(문구 soon_label, 첫 화면 카드는
+# 스튜디오 문구 making_label), 방침·약관 쪽은 없다(앱을 스토어에 올릴 때 만든다).
 #   key: 스튜디오 첫 화면 카드 문구의 머리말(<key>_line·_desc·_more)
 #   wide: 가로로 하는 게임이면 True(휴대폰 틀 대신 가로 화면 틀)
 #   hero: 첫 화면에 놓는 앱 화면 두 장(앞, 뒤). features: 기능 카드마다 앱 화면 한 장. (파일 이름, 폭, 높이)
@@ -171,6 +172,17 @@ INTROS = [
                      "사세요": "앱은 사라고 권하지 않는다", "추천": "투자 권유로 읽힌다", "수익": "투자 권유로 읽힌다",
                      "신호": "매수·매도 신호를 내지 않는다", "알림": "알림은 아직 연결되지 않았다(앱 저장소 feat/app-push)",
                      "실시간": "하루 한 번 바뀌는 종가다"}),
+    # HearO: 앱 화면이 한국어뿐이라 한국어 한 쪽. 앱 화면(assets/img/shots/ko)은 앱 저장소 feat/growth-g4b dbcb85f 를
+    # macOS 디버그 빌드로 띄워 800×450 3배로 찍은 것이다(봇이 한 판을 실제로 했다). 유령과 보스는 지금 앱이 그리는 그대로 단색 원이다.
+    # 앱 아이콘이 아직 Flutter 기본값이라 아이콘 세 개는 게임 화면에서 캐릭터를 잘라 낸 것이다 — 아이콘이 정해지면 바꾼다.
+    intro("HearO", "HearO", "ho", ("ko",), 30, wide=True,
+          hero=(("play.webp", 1280, 720), ("home.webp", 1280, 720)),
+          features=[("boss.webp", 1280, 720), ("modes.webp", 1280, 720), ("levelup.webp", 1280, 720),
+                    ("clear.webp", 1280, 720)],
+          faq=4,
+          forbidden={"단조": "아직 없는 지역이다(계획)", "반음": "아직 없는 지역이다(계획)", "랭킹": "없는 기능이다(계획)",
+                     "광고": "넣을지와 방식이 출시 때 정해진다", "보석": "상품이 스토어에 등록되지 않았다",
+                     "30초": "앱 안내 문구가 틀렸다(코드는 단계마다 60초)"}),
 ]
 for _a in (*APPS, DAILICK, *INTROS):
     _a["shots"] = f"{_a['assets']}/img/shots"
@@ -300,7 +312,7 @@ def intro_card(app, lang, s):
           <p class="app-desc">{s[k + '_desc']}</p>
           <div class="app-actions">
             <a class="app-more" href="{lang_path(app['base'], to)}"{mark}>{s[k + '_more']} <span aria-hidden="true">→</span></a>
-            <div class="store-btns">{badges(app, s, 'studio')}</div>
+            <div class="store-btns"><span class="store-soon">{s['making_label']}</span></div>
           </div>
         </article>
 """

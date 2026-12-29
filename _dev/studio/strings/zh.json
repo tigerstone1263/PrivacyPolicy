@@ -6,7 +6,7 @@
   "footer_contact": "联系我们",
   "footer_nav_label": "网站信息",
   "title": "TigerStone1263 — 培养音乐耳朵的应用",
-  "description": "TigerStone1263 开发音感训练应用音准学院与 Absolute Ear，以及和弦益智游戏 Chord Crush。",
+  "description": "TigerStone1263 开发音感训练应用音准学院与 Absolute Ear、和弦益智游戏 Chord Crush、乐句练习应用 Dailick，并正在制作听音游戏 Silent Knight 与 HearO 以及汇率应用 Dollar Watch。",
   "tagline": "我们制作培养音乐耳朵的应用",
   "scroll_hint": "向下滚动",
   "scene1_t": "听一听，答一答",
@@ -39,5 +39,9 @@
   "sk_more": "了解 Silent Knight",
   "dw_line": "把韩元兑美元汇率与3年均值对比的应用",
   "dw_desc": "显示今天的收盘汇率高于还是低于过去3年的均值，还可以记下自己分批买入的计划和记录。",
-  "dw_more": "了解 Dollar Watch"
+  "dw_more": "了解 Dollar Watch",
+  "ho_line": "听幽灵唱出的音并答对的听音游戏",
+  "ho_desc": "听幽灵唱出的音，用琴键答对才能活下来。有唱名和音名两种模式来训练耳朵。",
+  "ho_more": "了解 HearO",
+  "making_label": "制作中"
 }
