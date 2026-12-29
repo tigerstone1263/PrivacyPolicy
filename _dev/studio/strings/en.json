@@ -29,5 +29,9 @@
   "cc_line": "A match-3 puzzle that builds chords, note by note",
   "cc_desc": "Match three note blocks to complete a chord and hear it on the piano. Go from basic triads to seventh chords across 5 worlds and 375 stages.",
   "cc_more": "More about Chord Crush",
+  "dl_line": "Save licks, learn them in 12 keys, review daily",
+  "dl_desc": "Write a lick down in solfège, learn it in all 12 keys over a backing track, and review it just before you would forget. The app is in Korean.",
+  "dl_more": "More about Dailick (Korean)",
+  "dl_hreflang": " hreflang=\"ko\"",
   "soon_label": "Coming soon"
 }

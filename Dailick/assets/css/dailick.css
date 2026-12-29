@@ -1,0 +1,45 @@
+/* Dailick 소개 페이지에만 쓰는 것. 나머지는 앱 페이지 공용 /assets/css/app.css.
+   색은 앱의 app_color.dart 에서 온다: 잉크 하나와 파랑 하나. 파랑은 '지금 울리는 것'에만 쓴다. */
+:root { --dl-ink: #191820; --dl-now: #2f55c8; --dl-line: #c4c3cb; --dl-track: #ecebf0; --dl-muted: #6b6a75; }
+
+/* 첫 화면: 앱의 오늘 화면처럼 오선이 화면 끝에서 끝까지 지나간다 */
+.hero-staff { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(28px, 6vw, 96px); height: clamp(72px, 11.5vw, 166px); pointer-events: none; }
+.hero-staff i { position: absolute; left: 0; right: 0; height: 1px; background: #d9d8de; }
+
+.hero-sub { text-wrap: balance; }
+/* 링과 건반이 잘리지 않게 공용보다 높게 두되, 짧은 담기 화면(720×1253)보다 길어져 아래가 비지 않게 폭에 맞춘다 */
+.fcard-shot { height: auto; aspect-ratio: 1; max-height: 400px; }
+
+/* 12키 링 */
+.ring-card { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 22px 18px; }
+.ring-staff { display: block; width: 100%; height: auto; overflow: visible; }
+.ring-staff .ln { stroke: var(--dl-line); stroke-width: .8; }
+.ring-staff path { fill: var(--dl-ink); }
+.ring-staff text { fill: var(--dl-ink); font-size: 14.5px; font-weight: 600; text-anchor: middle; }
+.ring-staff .now, .ring-staff text.now { fill: var(--dl-now); }
+.ring-dial { position: relative; width: min(100%, 320px); margin: 14px auto 0; }
+.ring-dial svg { display: block; width: 100%; height: auto; }
+.rk { cursor: pointer; }
+.rk path { fill: var(--dl-track); transition: fill .15s var(--ease-std); }
+.rk text { fill: #45444e; font-size: 14px; font-weight: 600; text-anchor: middle; dominant-baseline: central; letter-spacing: -.04em; pointer-events: none; }
+.rk:hover path { fill: #dedde4; }
+.rk.heard path { fill: var(--dl-ink); }
+.rk.now path { fill: var(--dl-now); }
+.rk.heard text, .rk.now text { fill: #fff; }
+.rk:focus { outline: none; }
+.rk:focus-visible path { stroke: var(--dl-ink); stroke-width: 2.5; }
+.rk.heard:focus-visible path { stroke: var(--dl-now); }
+.ring-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; pointer-events: none; text-align: center; }
+.ring-key { font-size: 2.3rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.09em; }
+.ring-count { font-size: .82rem; color: var(--dl-muted); font-variant-numeric: tabular-nums; }
+.ring-play { width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 14px; cursor: pointer; background: var(--dl-ink); color: #fff; font: inherit; font-weight: 700; font-size: 1.02rem; }
+.ring-play:hover { background: #000; }
+/* 소리를 낼 수 있을 때만 링을 보여 준다(ring.js 가 ring-ready 를 단다). 아니면 C 메이저 악보와 안내 문구만 */
+.ring-live { display: none; }
+.ring-ready .ring-live { display: block; }
+.ring-ready .ring-fallback { display: none; }
+.ring-fallback { margin: 14px 0 0; color: var(--muted); font-size: .92rem; }
+@media (min-width: 768px) {
+  .ring-card { padding: 32px 36px 30px; }
+  .ring-dial { width: 340px; margin-top: 18px; }
+}

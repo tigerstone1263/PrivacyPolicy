@@ -41,6 +41,9 @@ const cases = [
   ['/naran/no-such-page', '/Naran/'],
   ['/naran/invite', '/Naran/invite'],
   ['/Naran/', null],
+  ['/dailick', '/Dailick/'],
+  ['/DAILICK/index.html', '/Dailick/'],
+  ['/dailick/no-such-page', '/Dailick/'],
   ['/en/no-such-page', '/en/'],                     // 언어 폴더는 전처럼 그 언어 첫 화면으로
   ['/no-such-page', null],
   ['/AbsoluteEar/PrivacyPolicy', null],             // 이미 정식 주소면 다시 보내지 않는다(무한 이동 방지)

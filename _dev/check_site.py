@@ -19,6 +19,7 @@ STUDIO_CSS = ROOT / "assets" / "css" / "studio.css"
 APPS = build.APPS
 AE = build.APP["AbsoluteEar"]
 PA = build.APP["PitchAcademy"]
+DL = build.DAILICK
 
 
 def pages(app):
@@ -26,7 +27,7 @@ def pages(app):
 
 
 def all_app_pages():
-    return [rel for app in APPS for rel in pages(app).values()]
+    return [rel for app in APPS for rel in pages(app).values()] + ["Dailick/index.html"]
 
 
 def store_ids(app):
@@ -456,13 +457,94 @@ def check_mascot_matches_app():
         fail(f"sori.webp 가 앱 원본과 다름 (평균 차이 {diff:.1f})")
 
 
+# Dailick 페이지에 쓰면 안 되는 말과 까닭
+DAILICK_FORBIDDEN = {
+    "데일릭": "다른 출원인의 상표 '데일릭 (DAILIQ)' 심사 결과를 아직 모른다(앱 저장소 store/listing_ko.md 1절)",
+    "듣고 따기": "첫 버전에 없는 기능이다(다음 업데이트)", "채보": "첫 버전에 없는 기능이다(다음 업데이트)",
+    "광고": "넣을지 정하는 중이라 있다고도 없다고도 쓰지 않는다",
+    "₩": "가격은 스토어가 보여 준다", "$": "가격은 스토어가 보여 준다", "원/월": "가격은 스토어가 보여 준다",
+    "Absolute Ear": "다른 앱", "Pitch Academy": "다른 앱", "피치 아카데미": "다른 앱",
+}
+DAILICK_SECTIONS = ["hero", "ring", "features", "audience", "faq", "cta", "footer"]
+
+
+def check_dailick():
+    """Dailick 소개: 한국어 한 쪽. 12키 링, 앱 화면 6장, 출시 예정 표시, 방침·약관 링크는 두 쪽을 올린 뒤에만."""
+    rel, a_ = "Dailick/index.html", DL["assets"]
+    path = ROOT / rel
+    if not path.exists():
+        fail(f"{rel} 없음")
+        return
+    html, p, tag = path.read_text(encoding="utf-8"), parse(path), "[Dailick]"
+    text = "".join(p.text) + "".join(p.title_text) + "".join(a.get("content") or "" for t, a in p.attrs_all if t == "meta")
+    for w, why in DAILICK_FORBIDDEN.items():
+        if w in text:
+            fail(f"{tag} 쓰면 안 되는 말 '{w}': {why}")
+    head = next((a for t, a in p.attrs_all if t == "html"), {})
+    if head.get("lang") != "ko":
+        fail(f"{tag} <html lang> = {head.get('lang')}")
+    if "lang.js" in html or "data-lang=" in html or "hreflang=" in html:
+        fail(f"{tag} 한국어뿐인 페이지에 언어 바꾸기가 있음")
+    metas = {(a.get("property") or a.get("name")): a.get("content") for t, a in p.attrs_all if t == "meta"}
+    links = {a.get("rel"): a.get("href") for t, a in p.attrs_all if t == "link"}
+    for k in ("description", "og:title", "og:description", "og:image", "og:url", "twitter:card"):
+        if not metas.get(k):
+            fail(f"{tag} meta {k} 없음")
+    if links.get("canonical") != SITE + DL["base"] or metas.get("og:url") != SITE + DL["base"]:
+        fail(f"{tag} canonical·og:url 오류")
+    img = (metas.get("og:image") or "").replace(SITE, "")
+    if not img.startswith(a_ + "/") or not (ROOT / img.lstrip("/")).exists():
+        fail(f"{tag} og:image 가 없거나 이 앱의 이미지가 아님: {img}")
+    ids = [i for i in re.findall(r'<(?:section|footer)[^>]*\bid="([\w-]+)"', html)]
+    if ids != DAILICK_SECTIONS:
+        fail(f"{tag} 구역 순서/개수 불일치: {ids}")
+    stores = [h for h in p.links if "apps.apple.com" in h or "play.google.com" in h]
+    if not DL["released"] and (stores or html.count('<span class="store-soon">') != 2 or "apple-itunes-app" in metas):
+        fail(f"{tag} 출시 전에는 스토어 링크 없이 '출시 예정' 두 곳(첫 화면·마지막)만: {stores}")
+    # 방침·약관: 두 쪽이 다 올라간 뒤에만 링크한다(먼저 걸면 404)
+    has = [f"Dailick/{n}.html" in build.POLICY_PAGES for n in ("PrivacyPolicy", "TermsOfService")]
+    linked = [f"/Dailick/{n}" in p.links for n in ("PrivacyPolicy", "TermsOfService")]
+    if DL["policy"] != all(has) or linked != [DL["policy"]] * 2:
+        fail(f"{tag} 방침·약관 쪽(있음 {has}), 아래쪽 링크({linked}), build.DAILICK['policy']({DL['policy']})가 서로 맞지 않음")
+    if "mailto:tigerstone1263@gmail.com" not in p.links or "Google LLC" not in text or "Apple Inc." not in text:
+        fail(f"{tag} 문의 메일이나 스토어 상표 고지 없음")
+    if not 5 <= html.count("<details") <= 7 or "Dailick Pro" not in text:
+        fail(f"{tag} FAQ 개수나 구독 안내가 맞지 않음")
+    for src in p.scripts:
+        if src and src.startswith(("http:", "https:", "//")):
+            fail(f"{tag} 외부 스크립트: {src}")
+    if any(not a.get("aria-label") for t, a in p.attrs_all if t == "nav"):
+        fail(f"{tag} aria-label 없는 nav")
+    # 링: 12칸, 앱과 같은 순서, 모두 키보드로 누를 수 있고 읽히는 이름이 있다
+    cells = [a for t, a in p.attrs_all if t == "g" and "rk" in (a.get("class") or "").split()]
+    if len(cells) != 12 or any(a.get("role") != "button" or a.get("tabindex") != "0" or not a.get("aria-label") for a in cells):
+        fail(f"{tag} 12키 링 칸이 12개가 아니거나 버튼으로 읽히지 않음 ({len(cells)}개)")
+    m = re.search(r'<script type="application/json" id="ring-data">(.*?)</script>', html, re.S)
+    if not m or [k["k"] for k in json.loads(m.group(1))["keys"]] != [k["k"] for k in json.loads(build.DAILICK_KEYS.read_text(encoding="utf-8"))["keys"]]:
+        fail(f"{tag} 링 자료가 keys.json 과 다름")
+    css = "".join(re.sub(r"/\*.*?\*/", "", (ROOT / a_.lstrip("/") / "css" / "dailick.css").read_text(encoding="utf-8"), flags=re.S))
+    if re.search(r"gradient|backdrop-filter", css):
+        fail(f"{tag} 그라데이션·블러 장식 사용 (흑백·평면 톤 유지)")
+    from PIL import Image
+    for t, a in p.attrs_all:
+        src = a.get("src") or ""
+        if t == "img" and "/img/shots/" in src:
+            f = ROOT / src.lstrip("/")
+            if not src.startswith(f"{a_}/img/shots/ko/") or not f.exists():
+                fail(f"{tag} 앱 화면이 없거나 다른 앱 것임: {src}")
+                continue
+            im = Image.open(f)
+            if (a.get("srcset") is None and im.size != (int(a["width"]), int(a["height"]))) or f.stat().st_size > 250_000:
+                fail(f"{tag} {f.name} 크기 {im.size}·{f.stat().st_size // 1000}KB (태그의 크기와 같고 250KB 이하)")
+
+
 def check_sitemap():
     f = ROOT / "sitemap.xml"
     if not f.exists():
         fail("sitemap.xml 없음")
         return
     xml = f.read_text(encoding="utf-8")
-    want = [SITE + build.lang_path(g["base"], l) for g in build.GROUPS for l in build.LANGS]
+    want = [SITE + build.lang_path(g["base"], l) for g in build.GROUPS for l in build.langs(g)]
     single = [SITE + p for p in build.SINGLE_URL_PAGES]
     want += single
     if sorted(re.findall(r"<loc>([^<]+)</loc>", xml)) != sorted(want):
@@ -474,6 +556,10 @@ def check_sitemap():
         if any(f"<loc>{url}</loc>" in block for url in single):  # 한 주소에 두 언어가 있어 언어별 주소가 없다
             continue
         alts = dict(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', block))
+        if f"<loc>{SITE}{DL['base']}</loc>" in block:  # 한국어 하나뿐이라 가리킬 다른 언어가 없다
+            if alts:
+                fail(f"sitemap: Dailick 은 한국어뿐인데 hreflang 이 있음: {sorted(alts)}")
+            continue
         if set(alts) != {"ko", "en", "zh-Hans", "x-default"}:
             fail(f"sitemap hreflang 불완전: {sorted(alts)}")
     if not (ROOT / "robots.txt").exists():
@@ -514,8 +600,14 @@ def check_studio(lang, rel):
         fail(f"{tag} title 없음")
     # 앱으로 가는 길: 앱마다 카드 하나 — 같은 언어의 앱 페이지, 스토어 버튼 2개(utm studio) 또는 출시 예정
     cards = re.findall(r'<article class="app-card[^"]*".*?</article>', html, re.S)
-    if len(cards) != len(APPS):
-        fail(f"{tag} 앱 카드 {len(cards)}개 ({len(APPS)}개여야 함)")
+    if len(cards) != len(APPS) + 1:
+        fail(f"{tag} 앱 카드 {len(cards)}개 ({len(APPS) + 1}개여야 함)")
+    # Dailick 은 한국어 페이지 하나다: 다른 언어 카드는 한국어라고 밝히고(hreflang) 그리로 보낸다
+    dl = next((c for c in cards if f'href="{DL["base"]}"' in c), "")
+    if not dl or ('hreflang="ko"' in dl) != (lang != "ko"):
+        fail(f"{tag} Dailick 카드가 없거나 한국어 페이지 표시(hreflang)가 틀림")
+    elif not DL["released"] and ("store-btn " in dl or '<span class="store-soon">' not in dl):
+        fail(f"{tag} Dailick 카드: 출시 전 앱은 '출시 예정'만")
     for app in APPS:
         card = next((c for c in cards if f'href="{build.lang_path(app["base"], lang)}"' in c), "")
         if not card:
@@ -948,6 +1040,7 @@ def check_naran_intro():
 
 def check_zh_spacing():
     d = {f"{g['name']}.{k}": v for g in build.GROUPS
+         if "zh" in build.langs(g)
          for k, v in json.loads((g["strings"] / "zh.json").read_text(encoding="utf-8")).items()}
     for k, v in d.items():
         if re.search(r"[\u4e00-\u9fff，、。](</span>)? (<span[^>]*>)?[\u4e00-\u9fff]", v):
@@ -956,12 +1049,12 @@ def check_zh_spacing():
 
 def check_string_keys():
     for g in build.GROUPS:
-        check_string_keys_in(g["strings"])
+        check_string_keys_in(g["strings"], build.langs(g))
 
 
-def check_string_keys_in(folder):
+def check_string_keys_in(folder, langs):
     keys = {}
-    for lang in build.LANGS:
+    for lang in langs:
         f = folder / f"{lang}.json"
         if f.exists():
             keys[lang] = set(json.loads(f.read_text(encoding="utf-8")))
@@ -980,7 +1073,7 @@ def temp_site(tmp):
     import subprocess
     shutil.copytree(DEV, tmp / "_dev")
     shutil.copytree(ROOT / "assets", tmp / "assets")
-    for app in APPS:
+    for app in (*APPS, DL):
         shutil.copytree(ROOT / app["name"], tmp / app["name"])
     for name in json.loads((DEV / "policy_hashes.json").read_text()):
         shutil.copy(ROOT / name, tmp / name)
@@ -1021,7 +1114,7 @@ def check_icons():
         if not root.exists() or Image.open(root).size != (size, size):
             fail(f"루트 {name} 가 없거나 {size}px 가 아님")
             continue
-        for app in APPS:
+        for app in (*APPS, DL):
             f = ROOT / app["assets"].lstrip("/") / "img" / name
             if not f.exists() or Image.open(f).size != (size, size):
                 fail(f"{app['name']} {name} 가 없거나 {size}px 가 아님")
@@ -1057,7 +1150,7 @@ def check_get_page():
 
 def check_node_tests():
     import subprocess
-    for t in ("test_eartest.js", "test_eartest_dom.js", "test_os.js", "test_cine.js", "test_404.js", "test_studio.js"):
+    for t in ("test_eartest.js", "test_eartest_dom.js", "test_os.js", "test_cine.js", "test_404.js", "test_studio.js", "test_ring.js"):
         r = subprocess.run(["node", str(DEV / t)], capture_output=True, text=True)
         if r.returncode != 0:
             fail((r.stdout.strip() or r.stderr.strip().splitlines()[-1]) + f" ({t})")
@@ -1087,6 +1180,7 @@ def check_layout():
     try:
         import time; time.sleep(0.8)
         targets = [(f"{app['name']}/{lang}", build.lang_path(app["base"], lang)) for app in APPS for lang in build.LANGS] + \
+                  [("Dailick/ko", DL["base"])] + \
                   [(f"root/{lang}", build.lang_path("/", lang)) for lang in STUDIO_PAGES] + \
                   [(f"policy/{Path(dst).with_suffix('').as_posix()}", "/" + dst) for dst in build.POLICY_PAGES] + \
                   [(f"static/{Path(rel).with_suffix('').as_posix()}", "/" + rel) for rel in build.STATIC_PAGES] + \
@@ -1180,6 +1274,7 @@ def main():
                 check_lang_banner(app, lang, p)
                 check_design(app, lang, p, (ROOT / rel).read_text(encoding="utf-8"))
         check_shot_resolution(app)
+    check_dailick()
     check_sitemap()
     check_mascot_matches_app()
     check_reveal_needs_js()
